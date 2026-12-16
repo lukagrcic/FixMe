@@ -9,7 +9,7 @@ import { applySafetyRules } from './safety.js';
 export class ChatService {
   private readonly logger = new Logger(ChatService.name);
 
-  constructor(@Inject(LANGUAGE_MODEL) private readonly model: LanguageModel) {}
+  constructor(@Inject(LANGUAGE_MODEL) private readonly model: LanguageModel) { }
 
   async reply(request: ChatRequest): Promise<AssistantReply> {
     try {
@@ -25,6 +25,9 @@ export class ChatService {
     } catch (error) {
       if (APICallError.isInstance(error) && error.statusCode === 429) {
         throw new ServiceUnavailableException('AI je trenutno preopterećen. Pokušajte ponovo za minut.');
+      }
+      if (APICallError.isInstance(error) && error.statusCode === 404) {
+        throw new ServiceUnavailableException('AI model nije pronađen. Proverite GEMINI_MODEL u .env fajlu.');
       }
       this.logger.error(error);
       throw new ServiceUnavailableException('AI trenutno nije dostupan. Pokušajte ponovo.');

@@ -5,7 +5,7 @@ import type { LanguageModel } from 'ai';
 import { AI_CONFIG, LANGUAGE_MODEL, type AiConfig } from './ai.tokens.js';
 import { createMockModel } from './mock-model.js';
 
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash';
 
 @Global()
 @Module({
@@ -36,4 +36,4 @@ const DEFAULT_MODEL = 'gemini-2.5-flash';
   ],
   exports: [AI_CONFIG, LANGUAGE_MODEL],
 })
-export class AiModule {}
+export class AiModule { }
