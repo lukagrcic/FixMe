@@ -1,0 +1,20 @@
+# Backend u Dockeru:  docker compose up --build
+# Mobilna aplikacija se pokreće van Dockera (npm run dev:mobile), da bi telefon video Expo server.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: apps/api/.env
+        required: false # bez .env backend radi u mock režimu
+    volumes:
+      # samo izvorni kod; node_modules ostaju u kontejneru (Linux verzije paketa)
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/test:/app/apps/api/test
+      - ./packages/shared/src:/app/packages/shared/src
+    restart: unless-stopped

@@ -11,6 +11,11 @@
     "dev:mobile": "npm run build:shared && npm run start -w mobile",
     "build:api": "npm run build:shared && npm run build -w api",
     "test:api": "npm run build:shared && npm run test -w api",
-    "typecheck": "npm run build:shared && npx tsc --noEmit -p apps/api && npx tsc --noEmit -p apps/mobile"
+    "typecheck": "npm run build:shared && npx tsc --noEmit -p apps/api && npx tsc --noEmit -p apps/mobile",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": "^22.22.3 || >=24.15.0"
   }
 }

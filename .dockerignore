@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.env
+**/*.tsbuildinfo
+.git
+.vercel
+
+# od mobilne aplikacije Docker treba samo package.json (zbog lockfile-a)
+apps/mobile/*
+!apps/mobile/package.json
