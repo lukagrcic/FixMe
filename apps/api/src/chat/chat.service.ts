@@ -1,6 +1,7 @@
-import { Inject, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AssistantReplySchema, type ChatRequest, type ChatResponse } from '@fixme/shared';
-import { APICallError, generateText, Output, type LanguageModel } from 'ai';
+import { generateText, Output, type LanguageModel } from 'ai';
+import { throwAiError } from '../ai/ai-errors.js';
 import { LANGUAGE_MODEL } from '../ai/ai.tokens.js';
 import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { buildSystemPrompt } from './prompt.js';
@@ -17,7 +18,7 @@ export class ChatService {
 
   async reply(request: ChatRequest): Promise<ChatResponse> {
     // Izvod iz uputstva za prepoznat uređaj i marku (ako postoji)
-    const context = this.knowledge.findForConversation(request.messages);
+    const context = this.knowledge.findForConversation(request.messages, request.device);
     if (context) {
       this.logger.log(
         `Izvod iz uputstva: ${context.match.entry.id}` +
@@ -30,7 +31,7 @@ export class ChatService {
     try {
       const { output } = await generateText({
         model: this.model,
-        system: buildSystemPrompt(request.profile, context?.text),
+        system: buildSystemPrompt(request.profile, context?.text, request.device),
         messages: request.messages,
         output: Output.object({ schema: AssistantReplySchema }),
         temperature: 0.3,
@@ -41,14 +42,7 @@ export class ChatService {
         sources: context?.match.entry.sources ?? [],
       };
     } catch (error) {
-      this.logger.error(error);
-      if (APICallError.isInstance(error) && error.statusCode === 429) {
-        throw new ServiceUnavailableException('AI je trenutno preopterećen. Pokušajte ponovo za minut.');
-      }
-      if (APICallError.isInstance(error) && error.statusCode === 404) {
-        throw new ServiceUnavailableException('AI model nije pronađen. Proverite GEMINI_MODEL u .env fajlu.');
-      }
-      throw new ServiceUnavailableException('AI trenutno nije dostupan. Pokušajte ponovo.');
+      throwAiError(error, this.logger);
     }
   }
 }

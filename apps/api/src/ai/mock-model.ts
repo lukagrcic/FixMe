@@ -1,4 +1,4 @@
-import type { AssistantReply } from '@fixme/shared';
+import type { AssistantReply, DeviceScanResult, RepairSummary } from '@fixme/shared';
 import { MockLanguageModelV4 } from 'ai/test';
 
 /**
@@ -37,12 +37,43 @@ const DIAGNOSIS: AssistantReply = {
   safetyWarnings: [],
 };
 
+const SCAN: DeviceScanResult = {
+  found: true,
+  category: 'VES_MASINA',
+  brand: 'Gorenje',
+  model: 'WNEI84APS',
+  serialNumber: '12345678',
+  note: null,
+};
+
+const SUMMARY: RepairSummary = {
+  title: 'Zamena gumice u slavini',
+  problem: 'Slavina u kupatilu je kapala i kad je bila zatvorena.',
+  solution: 'Zamenjena je istrošena gumica (dihtung) u glavi ventila.',
+  steps: [
+    'Zatvoriti ventil za vodu ispod lavaboa.',
+    'Skinuti ručku i odvrnuti glavu ventila.',
+    'Zameniti gumicu novom iste veličine.',
+    'Vratiti delove i otvoriti ventil.',
+  ],
+  tools: ['podesivi ključ', 'odvijač'],
+};
+
+/** Koji odgovor mock vraća zavisi od šeme koju servis traži (chat, skeniranje ili sažetak). */
+function pickReply(schema: unknown, userMessages: number): unknown {
+  const properties = Object.keys((schema as { properties?: object } | undefined)?.properties ?? {});
+  if (properties.includes('serialNumber')) return SCAN;
+  if (properties.includes('solution')) return SUMMARY;
+  return userMessages <= 1 ? NEED_INFO : DIAGNOSIS;
+}
+
 export function createMockModel(): MockLanguageModelV4 {
   return new MockLanguageModelV4({
     modelId: 'mock',
     doGenerate: async (options) => {
       const userMessages = options.prompt.filter((m) => m.role === 'user').length;
-      const reply = userMessages <= 1 ? NEED_INFO : DIAGNOSIS;
+      const schema = options.responseFormat?.type === 'json' ? options.responseFormat.schema : undefined;
+      const reply = pickReply(schema, userMessages);
       return {
         content: [{ type: 'text', text: JSON.stringify(reply) }],
         finishReason: { unified: 'stop', raw: undefined },

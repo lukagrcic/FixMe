@@ -1,4 +1,11 @@
-import type { AgeGroup, RepairExperience, TechLiteracy, UserProfile } from '@fixme/shared';
+import {
+  DEVICE_CATEGORY_LABELS,
+  type AgeGroup,
+  type ChatDevice,
+  type RepairExperience,
+  type TechLiteracy,
+  type UserProfile,
+} from '@fixme/shared';
 
 const TECH: Record<TechLiteracy, string> = {
   NISKA:
@@ -26,8 +33,20 @@ const AGE: Record<AgeGroup, string> = {
  * Sastavlja system prompt. Osnovni deo je kratak namerno, jer ide uz svaki poziv modela.
  * knowledge je izvod iz uputstva proizvođača (ako je prepoznat uređaj/marka) i dodaje se na kraj.
  */
-export function buildSystemPrompt(profile: UserProfile, knowledge?: string): string {
-  return BASE_PROMPT(profile) + (knowledge ? knowledgeSection(knowledge) : '');
+export function buildSystemPrompt(profile: UserProfile, knowledge?: string, device?: ChatDevice): string {
+  return BASE_PROMPT(profile) + (device ? deviceSection(device) : '') + (knowledge ? knowledgeSection(knowledge) : '');
+}
+
+function deviceSection(device: ChatDevice): string {
+  const known = [
+    `vrsta: ${DEVICE_CATEGORY_LABELS[device.category].toLowerCase()}`,
+    device.brand && `marka: ${device.brand}`,
+    device.model && `model: ${device.model}`,
+  ].filter(Boolean);
+  return `
+
+UREĐAJ KORISNIKA (iz njegove liste uređaja, podaci su provereni): ${known.join(', ')}.
+Ne pitaj ponovo za ono što je ovde navedeno; pitaj samo za ono što nedostaje i bitno je za popravku.`;
 }
 
 function knowledgeSection(knowledge: string): string {

@@ -11,7 +11,11 @@
   ],
   "errorCodes": [
     {
-      "codes": ["OE", "E03", "E21"],
+      "codes": [
+        "OE",
+        "E03",
+        "E21"
+      ],
       "meaning": "Mašina ne može da izbaci vodu; najčešće savijeno odvodno crevo ili zapušen filter pumpe.",
       "userSteps": [
         "Proverite odvodno crevo iza mašine: da nije presavijeno ili zapušeno, i uklonite stege ako ih ima.",
@@ -22,7 +26,11 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["IE", "E02", "E10"],
+      "codes": [
+        "IE",
+        "E02",
+        "E10"
+      ],
       "meaning": "Bubanj se ne napuni do potrebnog nivoa u zadatom vremenu (nema dotoka vode).",
       "userSteps": [
         "Proverite da je dovodno crevo spojeno na slavinu i da je slavina potpuno otvorena.",
@@ -33,7 +41,9 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["UE"],
+      "codes": [
+        "UE"
+      ],
       "meaning": "Neravnomerno raspoređen veš; bubanj ne može da centrifugira.",
       "userSteps": [
         "Pauzirajte mašinu, rasporedite veš ravnomerno i ponovo pokrenite.",
@@ -46,7 +56,9 @@
       "callService": "NE"
     },
     {
-      "codes": ["LE"],
+      "codes": [
+        "LE"
+      ],
       "meaning": "Motor je blokiran, najčešće zbog preopterećenja ili stranog predmeta u bubnju.",
       "userSteps": [
         "Isključite mašinu iz struje na 5 minuta, pa probajte ponovo.",
@@ -56,7 +68,11 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["dE", "dE1", "E01"],
+      "codes": [
+        "dE",
+        "dE1",
+        "E01"
+      ],
       "meaning": "Vrata nisu pravilno zatvorena; najčešće je veš zaglavljen između vrata i gume.",
       "userSteps": [
         "Otvorite i ponovo zatvorite vrata.",
@@ -65,7 +81,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["dE2", "E30"],
+      "codes": [
+        "dE2",
+        "E30"
+      ],
       "meaning": "Vrata su zatvorena, ali se nisu zaključala (preopterećenje, nešto zaglavljeno ili oštećena brava).",
       "userSteps": [
         "Proverite prostor oko vrata i uklonite ono što smeta.",
@@ -74,7 +93,9 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["CE"],
+      "codes": [
+        "CE"
+      ],
       "meaning": "Prevelika struja u kolu motora (kratak spoj, labav kontakt ili udar napona).",
       "userSteps": [
         "Isključite mašinu na 10 sekundi, uključite je i probajte program.",
@@ -83,7 +104,11 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["FE", "E04", "E12"],
+      "codes": [
+        "FE",
+        "E04",
+        "E12"
+      ],
       "meaning": "Previše vode u bubnju (prepunjavanje), moguće kroz fioku za deterdžent.",
       "userSteps": [
         "Proverite da li voda teče kroz fioku za deterdžent.",
@@ -93,13 +118,20 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["PE", "E33"],
+      "codes": [
+        "PE",
+        "E33"
+      ],
       "meaning": "Neispravan senzor nivoa vode.",
-      "userSteps": ["Isključite mašinu na 10 sekundi, uključite je i ponovo pokrenite program."],
+      "userSteps": [
+        "Isključite mašinu na 10 sekundi, uključite je i ponovo pokrenite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["PF"],
+      "codes": [
+        "PF"
+      ],
       "meaning": "Nestanak struje tokom programa.",
       "userSteps": [
         "Isključite mašinu ili njen prekidač.",
@@ -109,7 +141,9 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["AE"],
+      "codes": [
+        "AE"
+      ],
       "meaning": "Detektovano curenje unutar mašine; zaštita gasi mašinu da ne poplavi pod.",
       "userSteps": [
         "Proverite da dovodno crevo nije labavo spojeno ili isečeno.",
@@ -118,7 +152,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["FF", "U51"],
+      "codes": [
+        "FF",
+        "U51"
+      ],
       "meaning": "Temperatura u mašini je pala ispod 1°C (zamrznuta voda); mašina ne radi dok se ne zagreje iznad 4°C.",
       "userSteps": [
         "Bubanj i odvodno crevo odmrznite vodom od 50–60°C; nikad ne sipajte ključalu vodu.",
@@ -129,7 +166,9 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["tCL"],
+      "codes": [
+        "tCL"
+      ],
       "meaning": "Podsetnik za čišćenje bubnja (nije kvar).",
       "userSteps": [
         "Ispraznite bubanj i stavite sredstvo za čišćenje bubnja u prahu.",
@@ -139,7 +178,10 @@
       "callService": "NE"
     },
     {
-      "codes": ["PS", "P5"],
+      "codes": [
+        "PS",
+        "P5"
+      ],
       "meaning": "Problem sa napajanjem; mašina ne može da nastavi program.",
       "userSteps": [
         "Ne koristite produžni kabl; uključite mašinu direktno u zidnu utičnicu.",
@@ -148,22 +190,36 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["OPn"],
+      "codes": [
+        "OPn"
+      ],
       "meaning": "Fioka dozatora nije do kraja ubačena ili je otvorena tokom rada.",
-      "userSteps": ["Ubacite fioku do kraja."],
+      "userSteps": [
+        "Ubacite fioku do kraja."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E80", "nE", "nF", "nC", "Ed5"],
+      "codes": [
+        "E80",
+        "nE",
+        "nF",
+        "nC",
+        "Ed5"
+      ],
       "meaning": "Greška u komunikaciji između elektronskih ploča ili sa Wi-Fi/NFC modulom.",
-      "userSteps": ["Isključite mašinu, sačekajte 60 sekundi i ponovo je uključite."],
+      "userSteps": [
+        "Isključite mašinu, sačekajte 60 sekundi i ponovo je uključite."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     }
   ],
   "troubleshooting": [
     {
       "symptom": "Previše pene; ciklus traje oko 2 sata duže ili se mašina zaustavi tokom centrifuge.",
-      "causes": ["Previše deterdženta ili pogrešan način doziranja."],
+      "causes": [
+        "Previše deterdženta ili pogrešan način doziranja."
+      ],
       "userSteps": [
         "Ne prelazite preporučenu količinu deterdženta i koristite deterdžent za mašine sa niskom penom (HE).",
         "Tečni deterdžent ne sipajte preko oznake Max.",
@@ -177,12 +233,18 @@
     {
       "task": "Čišćenje bubnja (Tub Clean)",
       "frequency": "Jednom mesečno.",
-      "steps": ["Prazan bubanj, sredstvo za čišćenje bubnja u prahu, program Tub Clean."]
+      "intervalDays": 30,
+      "steps": [
+        "Prazan bubanj, sredstvo za čišćenje bubnja u prahu, program Tub Clean."
+      ]
     },
     {
       "task": "Zaštita od mraza",
       "frequency": "Zimi, ako je mašina u negrejanoj prostoriji.",
-      "steps": ["Ispraznite vodu iz odvodnog i dovodnih creva; odvodno crevo neka bude okrenuto nadole i bez pregiba."]
+      "intervalDays": null,
+      "steps": [
+        "Ispraznite vodu iz odvodnog i dovodnih creva; odvodno crevo neka bude okrenuto nadole i bez pregiba."
+      ]
     }
   ],
   "safety": [

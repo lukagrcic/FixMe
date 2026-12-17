@@ -11,7 +11,9 @@
   ],
   "errorCodes": [
     {
-      "codes": ["HI"],
+      "codes": [
+        "HI"
+      ],
       "meaning": "Temperatura u frižideru ili zamrzivaču je previsoka (alarm); može i posle dužeg nestanka struje.",
       "userSteps": [
         "Pritisnite taster za isključivanje alarma; displej pokazuje najvišu izmerenu temperaturu.",
@@ -21,7 +23,9 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["PF"],
+      "codes": [
+        "PF"
+      ],
       "meaning": "Struja je dugo bila isključena, pa se uređaj zagrejao do temperature alarma.",
       "userSteps": [
         "Pritisnite taster za isključivanje alarma, pa još jednom da obrišete poruku.",
@@ -30,59 +34,92 @@
       "callService": "NE"
     },
     {
-      "codes": ["E0", "E8"],
+      "codes": [
+        "E0",
+        "E8"
+      ],
       "meaning": "Dugmad na dodir ne reaguju; uređaj radi u bezbednom režimu.",
       "userSteps": [],
       "callService": "ODMAH"
     },
     {
-      "codes": ["E1", "E2"],
+      "codes": [
+        "E1",
+        "E2"
+      ],
       "meaning": "Kvar senzora temperature; uređaj radi u bezbednom režimu.",
       "userSteps": [],
       "callService": "ODMAH"
     },
     {
-      "codes": ["E3"],
+      "codes": [
+        "E3"
+      ],
       "meaning": "Kvar Wi-Fi modula; uređaj radi kao običan frižider.",
       "userSteps": [],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E4"],
+      "codes": [
+        "E4"
+      ],
       "meaning": "Kvar ventilatora u tom odeljku.",
-      "userSteps": ["Prebacite hranu na hladno mesto i isključite uređaj."],
+      "userSteps": [
+        "Prebacite hranu na hladno mesto i isključite uređaj."
+      ],
       "callService": "ODMAH"
     },
     {
-      "codes": ["E5"],
+      "codes": [
+        "E5"
+      ],
       "meaning": "Kvar ventilatora kondenzatora.",
-      "userSteps": ["Prebacite hranu na hladno mesto i isključite uređaj."],
+      "userSteps": [
+        "Prebacite hranu na hladno mesto i isključite uređaj."
+      ],
       "callService": "ODMAH"
     },
     {
-      "codes": ["E9"],
+      "codes": [
+        "E9"
+      ],
       "meaning": "Vrata su predugo bila otvorena.",
-      "userSteps": ["Zatvorite vrata."],
+      "userSteps": [
+        "Zatvorite vrata."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["LL"],
+      "codes": [
+        "LL"
+      ],
       "meaning": "Uključena je zaštita od dece (zaključani tasteri).",
-      "userSteps": ["Isključite je istovremenim držanjem odgovarajuća dva tastera 2 sekunde (vidi uputstvo modela)."],
+      "userSteps": [
+        "Isključite je istovremenim držanjem odgovarajuća dva tastera 2 sekunde (vidi uputstvo modela)."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["CL", "dF"],
+      "codes": [
+        "CL",
+        "dF"
+      ],
       "meaning": "Uključeno je ručno odmrzavanje (CL na displeju frižidera, dF na displeju zamrzivača); nije kvar.",
-      "userSteps": ["Sačekajte; funkcija se sama isključi kad završi."],
+      "userSteps": [
+        "Sačekajte; funkcija se sama isključi kad završi."
+      ],
       "callService": "NE"
     }
   ],
   "troubleshooting": [
     {
       "symptom": "Uređaj ne radi posle uključivanja u struju.",
-      "causes": ["Nema struje u utičnici ili uređaj nije uključen."],
-      "userSteps": ["Proverite utičnicu i da je uređaj uključen."],
+      "causes": [
+        "Nema struje u utičnici ili uređaj nije uključen."
+      ],
+      "userSteps": [
+        "Proverite utičnicu i da je uređaj uključen."
+      ],
       "callServiceIf": "Ako i dalje ne radi."
     },
     {
@@ -93,37 +130,68 @@
         "Vrata ne dihtuju (strani predmet, spuštena vrata, oštećena zaptivka).",
         "Odjednom je stavljeno mnogo sveže hrane."
       ],
-      "userSteps": ["Ređe otvarajte vrata, proverite da se dobro zatvaraju i da je zaptivka čista i čitava, i ne stavljajte mnogo hrane odjednom."],
+      "userSteps": [
+        "Ređe otvarajte vrata, proverite da se dobro zatvaraju i da je zaptivka čista i čitava, i ne stavljajte mnogo hrane odjednom."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Mnogo leda na zadnjem zidu frižidera.",
-      "causes": ["Česta ili duga otvaranja vrata.", "Stavljena topla hrana.", "Hrana ili posude dodiruju zadnji zid.", "Vrata ne dihtuju."],
-      "userSteps": ["Topla jela ohladite pre stavljanja.", "Odmaknite hranu od zadnjeg zida.", "Očistite ili zamenite prljavu ili oštećenu zaptivku."],
+      "causes": [
+        "Česta ili duga otvaranja vrata.",
+        "Stavljena topla hrana.",
+        "Hrana ili posude dodiruju zadnji zid.",
+        "Vrata ne dihtuju."
+      ],
+      "userSteps": [
+        "Topla jela ohladite pre stavljanja.",
+        "Odmaknite hranu od zadnjeg zida.",
+        "Očistite ili zamenite prljavu ili oštećenu zaptivku."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Led ili inje u zamrzivaču.",
-      "causes": ["Vrata ostavljena otvorena ili se često otvaraju.", "Vrata nisu dobro zatvorena; zaptivka prljava, oštećena ili pomerena."],
-      "userSteps": ["Dobro zatvarajte vrata i proverite zaptivku.", "Odmrznite ručno (funkcijom ručnog odmrzavanja)."],
+      "causes": [
+        "Vrata ostavljena otvorena ili se često otvaraju.",
+        "Vrata nisu dobro zatvorena; zaptivka prljava, oštećena ili pomerena."
+      ],
+      "userSteps": [
+        "Dobro zatvarajte vrata i proverite zaptivku.",
+        "Odmrznite ručno (funkcijom ručnog odmrzavanja)."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Kondenzacija (kapljice) na polici iznad fioka.",
-      "causes": ["Normalno pri velikoj vrućini i vlažnosti napolju."],
-      "userSteps": ["Češće čistite fioke i brišite kapljice, podesite regulator vlage i držite hranu u zatvorenoj ambalaži."],
+      "causes": [
+        "Normalno pri velikoj vrućini i vlažnosti napolju."
+      ],
+      "userSteps": [
+        "Češće čistite fioke i brišite kapljice, podesite regulator vlage i držite hranu u zatvorenoj ambalaži."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Voda curi iz frižidera.",
-      "causes": ["Zapušen otvor za odvod vode.", "Voda kaplje pored kanala za sakupljanje."],
-      "userSteps": ["Očistite otvor za odvod, npr. plastičnom slamčicom.", "Debeo led odmrznite ručno."],
+      "causes": [
+        "Zapušen otvor za odvod vode.",
+        "Voda kaplje pored kanala za sakupljanje."
+      ],
+      "userSteps": [
+        "Očistite otvor za odvod, npr. plastičnom slamčicom.",
+        "Debeo led odmrznite ručno."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "LED svetlo ne radi.",
-      "causes": ["Kvar osvetljenja."],
-      "userSteps": ["Ne popravljajte LED svetlo sami: opasnost od visokog napona."],
+      "causes": [
+        "Kvar osvetljenja."
+      ],
+      "userSteps": [
+        "Ne popravljajte LED svetlo sami: opasnost od visokog napona."
+      ],
       "callServiceIf": "Uvek."
     },
     {
@@ -133,7 +201,9 @@
         "Buka se privremeno pojačava pri intenzivnom zamrzavanju, čestom otvaranju vrata ili velikom punjenju.",
         "Lupanje ili zveckanje znači da uređaj nije ravno postavljen, dodiruje zid ili drugi uređaj, ili se konzerve i flaše udaraju."
       ],
-      "userSteps": ["Poravnajte uređaj, odmaknite ga od zida i susednih uređaja i razmaknite flaše."],
+      "userSteps": [
+        "Poravnajte uređaj, odmaknite ga od zida i susednih uređaja i razmaknite flaše."
+      ],
       "callServiceIf": null
     }
   ],
@@ -141,6 +211,7 @@
     {
       "task": "Čišćenje",
       "frequency": "Po potrebi.",
+      "intervalDays": null,
       "steps": [
         "Isključite uređaj iz struje.",
         "Spolja: voda ili blaga sapunica. Unutra i pribor: razblaženo tečno sredstvo u toploj vodi, po želji sa malo sirćeta.",
@@ -150,11 +221,15 @@
     {
       "task": "Otvor za odvod vode",
       "frequency": "Držite ga stalno prohodnim.",
-      "steps": ["Ako voda curi, očistite otvor plastičnom slamčicom."]
+      "intervalDays": null,
+      "steps": [
+        "Ako voda curi, očistite otvor plastičnom slamčicom."
+      ]
     },
     {
       "task": "Uklanjanje leda",
       "frequency": "Kad je sloj leda deblji od 3–5 mm.",
+      "intervalDays": null,
       "steps": [
         "Kod NoFrost modela pokrenite ručno odmrzavanje kombinacijom tastera iz uputstva; funkcija se sama isključi.",
         "Ne koristite oštre predmete, sprejeve ni mehanička pomagala za odmrzavanje."
@@ -163,7 +238,10 @@
     {
       "task": "Kondenzator (rešetka pozadi)",
       "frequency": "Povremeno.",
-      "steps": ["Kod modela sa kondenzatorom pozadi, prašinu skinite mekom nemetalnom četkom ili usisivačem."]
+      "intervalDays": null,
+      "steps": [
+        "Kod modela sa kondenzatorom pozadi, prašinu skinite mekom nemetalnom četkom ili usisivačem."
+      ]
     }
   ],
   "safety": [

@@ -22,16 +22,17 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.141",
+    "@fixme/shared": "*",
     "@nestjs/common": "^12.0.1",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.0.1",
     "@nestjs/platform-express": "^12.0.1",
+    "ai": "^7.1.7",
+    "jose": "^6.3.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "@fixme/shared": "*",
-    "ai": "^7.1.7",
-    "@ai-sdk/google": "^4.0.141",
-    "zod": "^4.3.0",
-    "@nestjs/config": "^12.1.1"
+    "zod": "^4.3.0"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

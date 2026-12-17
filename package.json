@@ -14,9 +14,14 @@
     "typecheck": "npm run build:shared && npx tsc --noEmit -p apps/api && npx tsc --noEmit -p apps/mobile",
     "docker:up": "docker compose up --build",
     "docker:down": "docker compose down",
-    "knowledge:sql": "node apps/api/scripts/knowledge-to-sql.mjs"
+    "knowledge:sql": "node apps/api/scripts/knowledge-to-sql.mjs",
+    "lint": "expo lint"
   },
   "engines": {
     "node": "^22.22.3 || >=24.15.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4"
   }
 }

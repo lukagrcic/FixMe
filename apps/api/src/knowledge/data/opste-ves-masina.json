@@ -21,7 +21,12 @@
   "troubleshooting": [
     {
       "symptom": "Mašina ne izbacuje vodu / voda ostaje u bubnju.",
-      "causes": ["Zapušen filter pumpe.", "Presavijeno, zapušeno ili previsoko postavljeno odvodno crevo.", "Zapušen sifon u zidu.", "Previše deterdženta (pena)."],
+      "causes": [
+        "Zapušen filter pumpe.",
+        "Presavijeno, zapušeno ili previsoko postavljeno odvodno crevo.",
+        "Zapušen sifon u zidu.",
+        "Previše deterdženta (pena)."
+      ],
       "userSteps": [
         "Proverite odvodno crevo i sifon.",
         "Ispraznite preostalu vodu i očistite filter pumpe (vidi održavanje).",
@@ -31,13 +36,24 @@
     },
     {
       "symptom": "Mašina ne uzima vodu.",
-      "causes": ["Zatvorena slavina.", "Presavijeno dovodno crevo.", "Zapušeno sito na dovodu.", "Slab pritisak ili zamrznuta creva."],
-      "userSteps": ["Otvorite slavinu, ispravite crevo, očistite sito na dovodu (zatvorite slavinu i odvrnite crevo)."],
+      "causes": [
+        "Zatvorena slavina.",
+        "Presavijeno dovodno crevo.",
+        "Zapušeno sito na dovodu.",
+        "Slab pritisak ili zamrznuta creva."
+      ],
+      "userSteps": [
+        "Otvorite slavinu, ispravite crevo, očistite sito na dovodu (zatvorite slavinu i odvrnite crevo)."
+      ],
       "callServiceIf": "Ako voda i dalje ne ulazi."
     },
     {
       "symptom": "Vrata ne mogu da se otvore.",
-      "causes": ["Program još traje ili je voda u bubnju.", "Temperatura je previsoka.", "Nestanak struje."],
+      "causes": [
+        "Program još traje ili je voda u bubnju.",
+        "Temperatura je previsoka.",
+        "Nestanak struje."
+      ],
       "userSteps": [
         "Ne otvarajte vrata na silu.",
         "Poništite program ili pokrenite izbacivanje vode, i sačekajte da se mašina ohladi.",
@@ -47,20 +63,38 @@
     },
     {
       "symptom": "Jake vibracije i buka pri centrifugi.",
-      "causes": ["Mašina nije poravnata.", "Transportni vijci nisu uklonjeni.", "Veš je neravnomerno raspoređen ili ga je premalo/previše.", "Strani predmet u pumpi."],
-      "userSteps": ["Poravnajte mašinu nožicama.", "Uklonite transportne vijke.", "Rasporedite veš.", "Očistite filter pumpe."],
+      "causes": [
+        "Mašina nije poravnata.",
+        "Transportni vijci nisu uklonjeni.",
+        "Veš je neravnomerno raspoređen ili ga je premalo/previše.",
+        "Strani predmet u pumpi."
+      ],
+      "userSteps": [
+        "Poravnajte mašinu nožicama.",
+        "Uklonite transportne vijke.",
+        "Rasporedite veš.",
+        "Očistite filter pumpe."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Previše pene.",
-      "causes": ["Previše deterdženta."],
-      "userSteps": ["Pokrenite ispiranje bez deterdženta; ubuduće dozirajte prema količini veša."],
+      "causes": [
+        "Previše deterdženta."
+      ],
+      "userSteps": [
+        "Pokrenite ispiranje bez deterdženta; ubuduće dozirajte prema količini veša."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Neprijatan miris iz mašine.",
-      "causes": ["Vlaga i ostaci deterdženta u bubnju, gumi i fioci."],
-      "userSteps": ["Očistite gumu vrata i fioku, pokrenite program čišćenja bubnja i ostavljajte vrata i fioku otvorene posle pranja."],
+      "causes": [
+        "Vlaga i ostaci deterdženta u bubnju, gumi i fioci."
+      ],
+      "userSteps": [
+        "Očistite gumu vrata i fioku, pokrenite program čišćenja bubnja i ostavljajte vrata i fioku otvorene posle pranja."
+      ],
       "callServiceIf": null
     }
   ],
@@ -68,6 +102,7 @@
     {
       "task": "Pražnjenje preostale vode i čišćenje filtera pumpe",
       "frequency": "Na 1–3 meseca (zavisi od proizvođača) i kad se javi greška odvoda.",
+      "intervalDays": 60,
       "steps": [
         "Isključite mašinu iz struje i sačekajte da se voda ohladi.",
         "Otvorite poklopac filtera (obično dole napred) i stavite posudu i krpu.",
@@ -78,7 +113,10 @@
     {
       "task": "Čišćenje bubnja",
       "frequency": "Jednom mesečno do jednom u dva meseca.",
-      "steps": ["Pokrenite program za čišćenje bubnja ili najtopliji program pamuka sa praznim bubnjem i sredstvom za čišćenje mašine."]
+      "intervalDays": 30,
+      "steps": [
+        "Pokrenite program za čišćenje bubnja ili najtopliji program pamuka sa praznim bubnjem i sredstvom za čišćenje mašine."
+      ]
     }
   ],
   "safety": [
@@ -87,5 +125,7 @@
     "Kućište, motor, bravu, pumpu i elektroniku ne otvarajte sami; to radi servis.",
     "Oštećen kabl menja samo servis ili ovlašćeni električar."
   ],
-  "notes": ["Za servis zapišite model i serijski broj sa natpisne pločice (najčešće sa unutrašnje strane vrata)."]
+  "notes": [
+    "Za servis zapišite model i serijski broj sa natpisne pločice (najčešće sa unutrašnje strane vrata)."
+  ]
 }

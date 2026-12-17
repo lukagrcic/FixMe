@@ -15,7 +15,11 @@
   ],
   "errorCodes": [
     {
-      "codes": ["4C", "4E", "E1"],
+      "codes": [
+        "4C",
+        "4E",
+        "E1"
+      ],
       "meaning": "Mašina ne prima vodu (ili se ne puni dovoljno brzo).",
       "userSteps": [
         "Proverite da su slavine otvorene i da nisu zamrznute.",
@@ -28,7 +32,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["4C2", "4E2"],
+      "codes": [
+        "4C2",
+        "4E2"
+      ],
       "meaning": "Problem sa temperaturom vode na dovodu.",
       "userSteps": [
         "Proverite da je crevo za hladnu vodu spojeno na hladnu slavinu (na toploj se veš može deformisati).",
@@ -37,7 +44,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["5C", "5E"],
+      "codes": [
+        "5C",
+        "5E"
+      ],
       "meaning": "Voda ne otiče iz mašine; centrifuga tada ne radi kako treba.",
       "userSteps": [
         "Proverite da odvodno crevo nije zapušeno ili zamrznuto i da je pravilno postavljeno do odvoda.",
@@ -47,25 +57,43 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["dC", "dE"],
+      "codes": [
+        "dC",
+        "dE"
+      ],
       "meaning": "Mašina radi sa otvorenim vratima.",
-      "userSteps": ["Proverite da su vrata potpuno zatvorena i da veš nije zaglavljen u vratima."],
+      "userSteps": [
+        "Proverite da su vrata potpuno zatvorena i da veš nije zaglavljen u vratima."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["dC1", "dE1"],
+      "codes": [
+        "dC1",
+        "dE1"
+      ],
       "meaning": "Greška pri zaključavanju ili otključavanju glavnih vrata.",
-      "userSteps": ["Isključite mašinu i ponovo pokrenite program."],
+      "userSteps": [
+        "Isključite mašinu i ponovo pokrenite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["dC3", "dE3"],
+      "codes": [
+        "dC3",
+        "dE3"
+      ],
       "meaning": "Greška pri zaključavanju ili otključavanju malih vrata za dodavanje veša (AddWash).",
-      "userSteps": ["Isključite mašinu i ponovo pokrenite program."],
+      "userSteps": [
+        "Isključite mašinu i ponovo pokrenite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["DDC", "ddC"],
+      "codes": [
+        "DDC",
+        "ddC"
+      ],
       "meaning": "Mala vrata za dodavanje veša su otvorena bez pritiskanja Start/Pauza.",
       "userSteps": [
         "Čvrsto zatvorite mala vrata, pa pritisnite i držite Start/Pauza.",
@@ -74,13 +102,23 @@
       "callService": "NE"
     },
     {
-      "codes": ["OC", "OE", "OF"],
+      "codes": [
+        "OC",
+        "OE",
+        "OF"
+      ],
       "meaning": "Prelivanje: previše vode u mašini.",
-      "userSteps": ["Ponovo pokrenite program posle centrifuge."],
+      "userSteps": [
+        "Ponovo pokrenite program posle centrifuge."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["Ub", "UE", "Ur"],
+      "codes": [
+        "Ub",
+        "UE",
+        "Ur"
+      ],
       "meaning": "Neravnomerno raspoređen veš; centrifuga ne radi kako treba (Ur: dodatno ispiranje zbog neravnoteže).",
       "userSteps": [
         "Rasporedite veš ravnomerno u bubnju.",
@@ -90,49 +128,96 @@
       "callService": "NE"
     },
     {
-      "codes": ["LC", "LC1", "LE", "LE1"],
+      "codes": [
+        "LC",
+        "LC1",
+        "LE",
+        "LE1"
+      ],
       "meaning": "Problem sa odvodnim crevom.",
-      "userSteps": ["Proverite položaj kraja odvodnog creva (da li leži na podu) i da crevo nije zapušeno."],
+      "userSteps": [
+        "Proverite položaj kraja odvodnog creva (da li leži na podu) i da crevo nije zapušeno."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["3C", "3E"],
+      "codes": [
+        "3C",
+        "3E"
+      ],
       "meaning": "Problem u radu motora bubnja.",
-      "userSteps": ["Ponovo pokrenite program."],
+      "userSteps": [
+        "Ponovo pokrenite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["1C", "1E"],
+      "codes": [
+        "1C",
+        "1E"
+      ],
       "meaning": "Greška senzora nivoa vode.",
-      "userSteps": ["Isključite mašinu i ponovo je pokrenite."],
+      "userSteps": [
+        "Isključite mašinu i ponovo je pokrenite."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["HC", "HE"],
+      "codes": [
+        "HC",
+        "HE"
+      ],
       "meaning": "Previsoka temperatura u sistemu za grejanje.",
-      "userSteps": ["Isključite mašinu i ponovo je pokrenite."],
+      "userSteps": [
+        "Isključite mašinu i ponovo je pokrenite."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["8C", "8E"],
+      "codes": [
+        "8C",
+        "8E"
+      ],
       "meaning": "Greška senzora vibracija.",
-      "userSteps": ["Isključite mašinu i ponovo je pokrenite."],
+      "userSteps": [
+        "Isključite mašinu i ponovo je pokrenite."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["UC", "9E1", "9E2", "9C1", "9C2"],
+      "codes": [
+        "UC",
+        "9E1",
+        "9E2",
+        "9C1",
+        "9C2"
+      ],
       "meaning": "Nizak napon, najčešće posle nestanka struje ili zbog nestabilnog napajanja.",
-      "userSteps": ["Proverite da je napajanje ispravno i da je kabl dobro uključen u utičnicu."],
+      "userSteps": [
+        "Proverite da je napajanje ispravno i da je kabl dobro uključen u utičnicu."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["AC", "AE", "AC6", "AE6"],
+      "codes": [
+        "AC",
+        "AE",
+        "AC6",
+        "AE6"
+      ],
       "meaning": "Greška u komunikaciji između upravljačke ploče i pomoćne (ili inverter) ploče.",
-      "userSteps": ["Isključite mašinu i ponovo pokrenite program."],
+      "userSteps": [
+        "Isključite mašinu i ponovo pokrenite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["PC", "PE", "PC1", "PE1"],
+      "codes": [
+        "PC",
+        "PE",
+        "PC1",
+        "PE1"
+      ],
       "meaning": "Greška položaja ili signala kvačila.",
       "userSteps": [],
       "callService": "ODMAH"
@@ -141,8 +226,12 @@
   "troubleshooting": [
     {
       "symptom": "Mašina ne radi, a na ekranu je neki kod.",
-      "causes": ["Većina kodova nije mehanički kvar."],
-      "userSteps": ["Prvo isključite mašinu i ponovo pokrenite program."],
+      "causes": [
+        "Većina kodova nije mehanički kvar."
+      ],
+      "userSteps": [
+        "Prvo isključite mašinu i ponovo pokrenite program."
+      ],
       "callServiceIf": "Ako kod ne nestaje."
     }
   ],
@@ -150,6 +239,7 @@
     {
       "task": "Čišćenje filtera za nečistoće (filtera pumpe)",
       "frequency": "Povremeno, da se ne zapuši.",
+      "intervalDays": null,
       "steps": [
         "Isključite mašinu iz struje i sačekajte da se voda ohladi.",
         "Ispod filtera stavite posudu i krpu, polako odvrnite filter i pustite vodu da iscuri.",
@@ -157,6 +247,8 @@
       ]
     }
   ],
-  "safety": ["Pre čišćenja filtera i bilo kakve provere isključite mašinu iz struje."],
+  "safety": [
+    "Pre čišćenja filtera i bilo kakve provere isključite mašinu iz struje."
+  ],
   "notes": []
 }

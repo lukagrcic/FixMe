@@ -11,19 +11,27 @@
   ],
   "errorCodes": [
     {
-      "codes": ["Con"],
+      "codes": [
+        "Con"
+      ],
       "meaning": "Uključena je zaštita od dece; pojavljuje se kad se okrene dugme ili pritisne taster.",
-      "userSteps": ["Isključite zaštitu od dece kombinacijom tastera opisanom u uputstvu za vaš model."],
+      "userSteps": [
+        "Isključite zaštitu od dece kombinacijom tastera opisanom u uputstvu za vaš model."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["COF"],
+      "codes": [
+        "COF"
+      ],
       "meaning": "Zaštita od dece je isključena.",
       "userSteps": [],
       "callService": "NE"
     },
     {
-      "codes": ["End"],
+      "codes": [
+        "End"
+      ],
       "meaning": "Program je završen.",
       "userSteps": [],
       "callService": "NE"
@@ -32,14 +40,22 @@
   "troubleshooting": [
     {
       "symptom": "Program ne može da se pokrene ili izabere.",
-      "causes": ["Mašina je prešla u samozaštitu zbog problema sa napajanjem (napon, pritisak vode)."],
-      "userSteps": ["Okrenite dugme na drugi program da poništite, pa ponovo izaberite željeni program."],
+      "causes": [
+        "Mašina je prešla u samozaštitu zbog problema sa napajanjem (napon, pritisak vode)."
+      ],
+      "userSteps": [
+        "Okrenite dugme na drugi program da poništite, pa ponovo izaberite željeni program."
+      ],
       "callServiceIf": "Ako se problem nastavi."
     },
     {
       "symptom": "U novoj mašini ima malo vode.",
-      "causes": ["Ostatak vode iz fabričke kontrole kvaliteta."],
-      "userSteps": ["Ništa ne treba raditi; to nije kvar i nije štetno."],
+      "causes": [
+        "Ostatak vode iz fabričke kontrole kvaliteta."
+      ],
+      "userSteps": [
+        "Ništa ne treba raditi; to nije kvar i nije štetno."
+      ],
       "callServiceIf": null
     },
     {
@@ -62,8 +78,12 @@
     },
     {
       "symptom": "Mašina je stala ubrzo posle pokretanja.",
-      "causes": ["Privremeni pad napona."],
-      "userSteps": ["Sačekajte; mašina nastavlja kad se napon vrati u normalu."],
+      "causes": [
+        "Privremeni pad napona."
+      ],
+      "userSteps": [
+        "Sačekajte; mašina nastavlja kad se napon vrati u normalu."
+      ],
       "callServiceIf": null
     },
     {
@@ -73,18 +93,28 @@
         "Mašina čeka da voda dostigne izabranu temperaturu.",
         "Tokom centrifuge je uključena zaštita od neravnomerno raspoređenog veša."
       ],
-      "userSteps": ["Sačekajte; kod centrifuge ručno rasporedite veš i ponovo pokrenite centrifugu."],
+      "userSteps": [
+        "Sačekajte; kod centrifuge ručno rasporedite veš i ponovo pokrenite centrifugu."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Mašina preskače na centrifugu ili veš ostaje mokar.",
-      "causes": ["Veš je neravnomerno raspoređen pa je centrifuga preskočena.", "Previše pene je aktiviralo sistem za upijanje pene."],
-      "userSteps": ["Rasporedite veš i ponovo pokrenite centrifugu.", "Koristite preporučenu količinu deterdženta."],
+      "causes": [
+        "Veš je neravnomerno raspoređen pa je centrifuga preskočena.",
+        "Previše pene je aktiviralo sistem za upijanje pene."
+      ],
+      "userSteps": [
+        "Rasporedite veš i ponovo pokrenite centrifugu.",
+        "Koristite preporučenu količinu deterdženta."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Pena izlazi iz fioke za deterdžent.",
-      "causes": ["Previše deterdženta."],
+      "causes": [
+        "Previše deterdženta."
+      ],
       "userSteps": [
         "Pomešajte jednu kašiku omekšivača sa oko pola litra vode i sipajte u pregradu za glavno pranje.",
         "Ubuduće dozirajte deterdžent prema programu i količini veša, i smanjite ga ako koristite dodatna sredstva (odstranjivače fleka, izbeljivače)."
@@ -93,8 +123,12 @@
     },
     {
       "symptom": "Lampica vrata trepće i vrata ne mogu da se otvore.",
-      "causes": ["Vrata su zaključana jer je nivo vode u bubnju previsok."],
-      "userSteps": ["Ne otvarajte vrata na silu. Poništite program da mašina izbaci vodu, pa otvorite vrata."],
+      "causes": [
+        "Vrata su zaključana jer je nivo vode u bubnju previsok."
+      ],
+      "userSteps": [
+        "Ne otvarajte vrata na silu. Poništite program da mašina izbaci vodu, pa otvorite vrata."
+      ],
       "callServiceIf": null
     }
   ],
@@ -102,6 +136,7 @@
     {
       "task": "Pražnjenje preostale vode i čišćenje filtera pumpe",
       "frequency": "Na svaka 3 meseca ili kad se filter zapuši; obavezno i pre transporta i pre mraza.",
+      "intervalDays": 90,
       "steps": [
         "Isključite mašinu i izvucite utikač. Sačekajte da se voda ohladi, jer može biti i do 90°C.",
         "Otvorite poklopac filtera.",
@@ -114,6 +149,7 @@
     {
       "task": "Čišćenje dovodnih filtera vode",
       "frequency": "Kad se zaprljaju.",
+      "intervalDays": null,
       "steps": [
         "Zatvorite slavine.",
         "Odvrnite navrtke dovodnih creva.",
@@ -125,6 +161,7 @@
     {
       "task": "Čišćenje fioke za deterdžent",
       "frequency": "Na svakih 4–5 pranja, ili kad se u pregradi za omekšivač nakupi više ostataka nego obično.",
+      "intervalDays": null,
       "steps": [
         "Podignite zadnji deo sifona i izvadite ga.",
         "Fioku i sifon operite u sudoperi sa dosta mlake vode (rukavice ili četka).",
@@ -134,6 +171,7 @@
     {
       "task": "Čišćenje bubnja i vrata",
       "frequency": "Na svaka 2 meseca.",
+      "intervalDays": 60,
       "steps": [
         "Pokrenite program za čišćenje bubnja sa praznom mašinom.",
         "Ako nema takvog programa: Pamuk 90 sa opcijom dodatne vode ili dodatnog ispiranja, bez veša, uz do 100 g sredstva za kamenac u prahu ili jednu tabletu u pregradi 2.",

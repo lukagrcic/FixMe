@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ChatDeviceSchema } from './device.js';
 import { KnowledgeSourceSchema } from './knowledge.js';
 import { UserProfileSchema } from './profile.js';
 
@@ -23,6 +24,8 @@ export type ChatMessage = z.infer<typeof ChatMessageSchema>;
 export const ChatRequestSchema = z.object({
   profile: UserProfileSchema,
   messages: z.array(ChatMessageSchema).min(1).max(40),
+  /** Uređaj iz "Mojih uređaja", ako je chat pokrenut sa kartice uređaja. */
+  device: ChatDeviceSchema.optional(),
 });
 export type ChatRequest = z.infer<typeof ChatRequestSchema>;
 

@@ -19,9 +19,14 @@
   ],
   "errorCodes": [
     {
-      "codes": ["88 88", "8888"],
+      "codes": [
+        "88 88",
+        "8888"
+      ],
       "meaning": "Displej prikazuje sve osmice, a frižider i dalje hladi.",
-      "userSteps": ["Isključite frižider iz struje na 60 sekundi, pa ga ponovo uključite."],
+      "userSteps": [
+        "Isključite frižider iz struje na 60 sekundi, pa ga ponovo uključite."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     }
   ],
@@ -64,9 +69,14 @@
     {
       "task": "Čišćenje zadnje strane",
       "frequency": "Jednom do dva puta godišnje.",
-      "steps": ["Isključite frižider iz struje i usisajte prašinu sa zadnje strane, oko kompresora."]
+      "intervalDays": 180,
+      "steps": [
+        "Isključite frižider iz struje i usisajte prašinu sa zadnje strane, oko kompresora."
+      ]
     }
   ],
-  "safety": ["Pre čišćenja i provera isključite frižider iz struje."],
+  "safety": [
+    "Pre čišćenja i provera isključite frižider iz struje."
+  ],
   "notes": []
 }

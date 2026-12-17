@@ -11,7 +11,10 @@
   ],
   "errorCodes": [
     {
-      "codes": ["E01", "E1"],
+      "codes": [
+        "E01",
+        "E1"
+      ],
       "meaning": "Greška brave vrata.",
       "userSteps": [
         "Proverite da su vrata dobro zatvorena i da veš nije zaglavljen.",
@@ -20,7 +23,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E02", "E2"],
+      "codes": [
+        "E02",
+        "E2"
+      ],
       "meaning": "Punjenje vodom nije završeno na vreme.",
       "userSteps": [
         "Proverite da je slavina otvorena.",
@@ -30,7 +36,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E03", "E3"],
+      "codes": [
+        "E03",
+        "E3"
+      ],
       "meaning": "Izbacivanje vode nije završeno na vreme.",
       "userSteps": [
         "Očistite filter pumpe.",
@@ -39,25 +48,47 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E04", "E4"],
+      "codes": [
+        "E04",
+        "E4"
+      ],
       "meaning": "Više puta je reagovala zaštita od prelivanja (moguće je da ventil za vodu ostaje otvoren).",
-      "userSteps": ["Zatvorite slavinu za vodu i isključite mašinu iz struje."],
+      "userSteps": [
+        "Zatvorite slavinu za vodu i isključite mašinu iz struje."
+      ],
       "callService": "ODMAH"
     },
     {
-      "codes": ["E05", "E5"],
+      "codes": [
+        "E05",
+        "E5"
+      ],
       "meaning": "Kvar senzora temperature vode.",
       "userSteps": [],
       "callService": "ODMAH"
     },
     {
-      "codes": ["E06"],
+      "codes": [
+        "E06"
+      ],
       "meaning": "Veš je bio neravnomerno raspoređen (zabeleženo u memoriji mašine).",
-      "userSteps": ["Punite bubanj ravnomerno; mešajte krupne i sitne komade."],
+      "userSteps": [
+        "Punite bubanj ravnomerno; mešajte krupne i sitne komade."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["E07", "E08", "E09", "E13", "E15", "E17", "E20", "E21", "E22"],
+      "codes": [
+        "E07",
+        "E08",
+        "E09",
+        "E13",
+        "E15",
+        "E17",
+        "E20",
+        "E21",
+        "E22"
+      ],
       "meaning": "Kvar brave, motora, elektronike, senzora nivoa vode ili grejača (servisni kodovi).",
       "userSteps": [
         "Isključite mašinu iz struje na minut, uključite je i ponovo pokrenite program.",
@@ -66,9 +97,14 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E11", "E12"],
+      "codes": [
+        "E11",
+        "E12"
+      ],
       "meaning": "Kvar sistema za sušenje (samo kod veš-sušilica); E11 se može javiti i kad je prostorija blizu 0°C.",
-      "userSteps": ["Ako je prostorija hladna, sačekajte da se zagreje pa probajte ponovo."],
+      "userSteps": [
+        "Ako je prostorija hladna, sačekajte da se zagreje pa probajte ponovo."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     }
   ],

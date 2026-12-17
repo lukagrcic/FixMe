@@ -13,8 +13,16 @@
   "troubleshooting": [
     {
       "symptom": "Mašina ne počinje sa radom.",
-      "causes": ["Utikač nije u utičnici.", "Pregoreo osigurač.", "Zatvorena slavina.", "Vrata otvorena.", "Nije pritisnut taster za uključivanje."],
-      "userSteps": ["Proverite utikač, osigurače u kući i slavinu, zatvorite vrata i uključite mašinu."],
+      "causes": [
+        "Utikač nije u utičnici.",
+        "Pregoreo osigurač.",
+        "Zatvorena slavina.",
+        "Vrata otvorena.",
+        "Nije pritisnut taster za uključivanje."
+      ],
+      "userSteps": [
+        "Proverite utikač, osigurače u kući i slavinu, zatvorite vrata i uključite mašinu."
+      ],
       "callServiceIf": "Ako mašina i dalje ne radi."
     },
     {
@@ -39,7 +47,12 @@
     },
     {
       "symptom": "Posuđe nije suvo na kraju programa.",
-      "causes": ["Voda se zadržava u udubljenjima posuđa.", "Premalo sredstva za ispiranje.", "Posuđe je izvađeno odmah posle programa.", "Program je prekratak."],
+      "causes": [
+        "Voda se zadržava u udubljenjima posuđa.",
+        "Premalo sredstva za ispiranje.",
+        "Posuđe je izvađeno odmah posle programa.",
+        "Program je prekratak."
+      ],
       "userSteps": [
         "Posuđe postavite tako da voda može da isteče.",
         "Dosipajte sredstvo za ispiranje i povećajte nivo.",
@@ -50,7 +63,11 @@
     },
     {
       "symptom": "Bele naslage (kamenac) na posuđu, mutne čaše.",
-      "causes": ["Premalo sredstva za ispiranje.", "Tvrdoća vode je podešena prenisko ili nema dovoljno soli.", "Prosuta so."],
+      "causes": [
+        "Premalo sredstva za ispiranje.",
+        "Tvrdoća vode je podešena prenisko ili nema dovoljno soli.",
+        "Prosuta so."
+      ],
       "userSteps": [
         "Dosipajte sredstvo za ispiranje i povećajte nivo.",
         "Izmerite tvrdoću vode i proverite podešavanje i so.",
@@ -60,13 +77,23 @@
     },
     {
       "symptom": "Mlečne fleke ili plavičast sloj na čašama.",
-      "causes": ["Previše sredstva za ispiranje.", "Korozija od veoma meke vode (ispod 5 dH)."],
-      "userSteps": ["Smanjite nivo sredstva za ispiranje i obrišite prosuto.", "Kod meke vode ne koristite so, perite na 60–65°C ili deterdžentom koji štiti staklo."],
+      "causes": [
+        "Previše sredstva za ispiranje.",
+        "Korozija od veoma meke vode (ispod 5 dH)."
+      ],
+      "userSteps": [
+        "Smanjite nivo sredstva za ispiranje i obrišite prosuto.",
+        "Kod meke vode ne koristite so, perite na 60–65°C ili deterdžentom koji štiti staklo."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Neprijatan miris.",
-      "causes": ["Miris nove mašine.", "Zapušeni filteri.", "Prljavo posuđe stoji u mašini 2–3 dana."],
+      "causes": [
+        "Miris nove mašine.",
+        "Zapušeni filteri.",
+        "Prljavo posuđe stoji u mašini 2–3 dana."
+      ],
       "userSteps": [
         "Miris nove mašine nestaje posle nekoliko pranja.",
         "Očistite filtere.",
@@ -76,7 +103,12 @@
     },
     {
       "symptom": "Rđa, promena boje ili oštećenje površine posuđa.",
-      "causes": ["Prosuta so.", "Mašina nije uzemljena.", "Korišćen je izbeljivač ili jako sredstvo.", "Nekvalitetan čelik ili već zarđalo posuđe."],
+      "causes": [
+        "Prosuta so.",
+        "Mašina nije uzemljena.",
+        "Korišćen je izbeljivač ili jako sredstvo.",
+        "Nekvalitetan čelik ili već zarđalo posuđe."
+      ],
       "userSteps": [
         "Obrišite prosutu so i pokrenite pretpranje.",
         "Mašinu uključite u utičnicu sa uzemljenjem.",
@@ -87,26 +119,52 @@
     },
     {
       "symptom": "Deterdžent ostaje u posudi za deterdžent.",
-      "causes": ["Posuda je bila vlažna.", "Deterdžent je stavljen davno pre pokretanja.", "Posuđe blokira poklopac ili mlaz prskalica.", "Zapušene rupice prskalica."],
-      "userSteps": ["Osušite posudu pre doziranja.", "Deterdžent stavite neposredno pre pokretanja.", "Posuđe postavite da ne blokira poklopac.", "Očistite prskalice."],
+      "causes": [
+        "Posuda je bila vlažna.",
+        "Deterdžent je stavljen davno pre pokretanja.",
+        "Posuđe blokira poklopac ili mlaz prskalica.",
+        "Zapušene rupice prskalica."
+      ],
+      "userSteps": [
+        "Osušite posudu pre doziranja.",
+        "Deterdžent stavite neposredno pre pokretanja.",
+        "Posuđe postavite da ne blokira poklopac.",
+        "Očistite prskalice."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Pena u mašini.",
-      "causes": ["Posuđe je prano deterdžentom za ručno pranje.", "Prosuto sredstvo za ispiranje ili otvoren poklopac."],
-      "userSteps": ["Koristite samo deterdžent za mašine; posuđe pre stavljanja samo isperite vodom.", "Obrišite prosuto sredstvo i zatvorite poklopac."],
+      "causes": [
+        "Posuđe je prano deterdžentom za ručno pranje.",
+        "Prosuto sredstvo za ispiranje ili otvoren poklopac."
+      ],
+      "userSteps": [
+        "Koristite samo deterdžent za mašine; posuđe pre stavljanja samo isperite vodom.",
+        "Obrišite prosuto sredstvo i zatvorite poklopac."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Voda ostaje u mašini na kraju programa.",
-      "causes": ["Zapušeni filteri.", "Zapušeno ili presavijeno odvodno crevo."],
-      "userSteps": ["Očistite filtere.", "Proverite crevo, uklonite zapušenje i postavite ga prema uputstvu."],
+      "causes": [
+        "Zapušeni filteri.",
+        "Zapušeno ili presavijeno odvodno crevo."
+      ],
+      "userSteps": [
+        "Očistite filtere.",
+        "Proverite crevo, uklonite zapušenje i postavite ga prema uputstvu."
+      ],
       "callServiceIf": "Ako voda i dalje ostaje."
     },
     {
       "symptom": "Indikatori za so i sredstvo za ispiranje stalno svetle.",
-      "causes": ["Tvrdoća vode je podešena na nivo 1 ili je voda meka (ispod 7°dH)."],
-      "userSteps": ["U tom slučaju so nije potrebna."],
+      "causes": [
+        "Tvrdoća vode je podešena na nivo 1 ili je voda meka (ispod 7°dH)."
+      ],
+      "userSteps": [
+        "U tom slučaju so nije potrebna."
+      ],
       "callServiceIf": null
     }
   ],
@@ -114,6 +172,7 @@
     {
       "task": "Čišćenje filtera",
       "frequency": "Najmanje jednom nedeljno.",
+      "intervalDays": 7,
       "steps": [
         "Okrenite sklop mikrofiltera i grubog filtera u smeru suprotnom od kazaljke i izvadite ga.",
         "Izvucite metalni/plastični filter.",
@@ -125,11 +184,17 @@
     {
       "task": "Čišćenje filtera na crevu",
       "frequency": "Redovno proveravajte.",
-      "steps": ["Zatvorite slavinu i skinite dovodno crevo.", "Izvadite filter i isperite ga pod slavinom.", "Vratite filter u crevo i crevo na slavinu."]
+      "intervalDays": null,
+      "steps": [
+        "Zatvorite slavinu i skinite dovodno crevo.",
+        "Izvadite filter i isperite ga pod slavinom.",
+        "Vratite filter u crevo i crevo na slavinu."
+      ]
     },
     {
       "task": "Čišćenje prskalica",
       "frequency": "Najmanje jednom nedeljno.",
+      "intervalDays": 7,
       "steps": [
         "Gornja: ako su rupice zapušene, odvrnite navrtku u smeru suprotnom od kazaljke, skinite prskalicu, očistite je i dobro pritegnite navrtku.",
         "Donja: povucite je nagore, očistite rupice i vratite."
@@ -138,6 +203,7 @@
     {
       "task": "So i sredstvo za ispiranje",
       "frequency": "Kad se upali indikator.",
+      "intervalDays": null,
       "steps": [
         "Koristite samo so za omekšivače mašina za sudove, nikad kuhinjsku so; pre prve upotrebe sipajte 1 litar vode u posudu.",
         "So sipajte neposredno pre pokretanja programa.",

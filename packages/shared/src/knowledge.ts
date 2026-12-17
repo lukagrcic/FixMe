@@ -37,6 +37,8 @@ export type TroubleshootingEntry = z.infer<typeof TroubleshootingEntrySchema>;
 export const MaintenanceEntrySchema = z.object({
   task: z.string(),
   frequency: z.string().nullable(),
+  /** Preporučeni razmak u danima za podsetnik; null = nije vremenski (po potrebi, kad se upali indikator...). */
+  intervalDays: z.number().int().positive().nullable(),
   steps: z.array(z.string()),
 });
 export type MaintenanceEntry = z.infer<typeof MaintenanceEntrySchema>;

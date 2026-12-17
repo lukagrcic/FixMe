@@ -21,32 +21,68 @@
   "troubleshooting": [
     {
       "symptom": "Voda ostaje u mašini.",
-      "causes": ["Zapušeni filteri.", "Presavijeno ili zapušeno odvodno crevo.", "Nečistoća u pumpi za odvod."],
-      "userSteps": ["Očistite filtere.", "Proverite odvodno crevo i priključak na sifonu.", "Sunđerom izvadite vodu i očistite pumpu (mašina isključena iz struje)."],
+      "causes": [
+        "Zapušeni filteri.",
+        "Presavijeno ili zapušeno odvodno crevo.",
+        "Nečistoća u pumpi za odvod."
+      ],
+      "userSteps": [
+        "Očistite filtere.",
+        "Proverite odvodno crevo i priključak na sifonu.",
+        "Sunđerom izvadite vodu i očistite pumpu (mašina isključena iz struje)."
+      ],
       "callServiceIf": "Ako voda i dalje ostaje."
     },
     {
       "symptom": "Posuđe nije čisto.",
-      "causes": ["Pretrpane korpe ili posuđe blokira prskalice.", "Zapušene rupice prskalica ili filteri.", "Preslab program ili premalo deterdženta."],
-      "userSteps": ["Preuredite posuđe i rukom proverite da se prskalice slobodno okreću.", "Očistite prskalice i filtere.", "Izaberite jači program i dozirajte deterdžent prema prljavštini."],
+      "causes": [
+        "Pretrpane korpe ili posuđe blokira prskalice.",
+        "Zapušene rupice prskalica ili filteri.",
+        "Preslab program ili premalo deterdženta."
+      ],
+      "userSteps": [
+        "Preuredite posuđe i rukom proverite da se prskalice slobodno okreću.",
+        "Očistite prskalice i filtere.",
+        "Izaberite jači program i dozirajte deterdžent prema prljavštini."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Bele fleke i mutne čaše.",
-      "causes": ["Nema soli ili je tvrdoća vode loše podešena.", "Premalo sredstva za ispiranje."],
-      "userSteps": ["Dosipajte so i podesite tvrdoću vode.", "Dosipajte i povećajte sredstvo za ispiranje."],
+      "causes": [
+        "Nema soli ili je tvrdoća vode loše podešena.",
+        "Premalo sredstva za ispiranje."
+      ],
+      "userSteps": [
+        "Dosipajte so i podesite tvrdoću vode.",
+        "Dosipajte i povećajte sredstvo za ispiranje."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Posuđe nije suvo.",
-      "causes": ["Premalo sredstva za ispiranje.", "Posuđe izvađeno odmah posle programa.", "Prekratak program."],
-      "userSteps": ["Dosipajte sredstvo za ispiranje.", "Sačekajte nekoliko minuta sa odškrinutim vratima pre pražnjenja.", "Koristite duži program."],
+      "causes": [
+        "Premalo sredstva za ispiranje.",
+        "Posuđe izvađeno odmah posle programa.",
+        "Prekratak program."
+      ],
+      "userSteps": [
+        "Dosipajte sredstvo za ispiranje.",
+        "Sačekajte nekoliko minuta sa odškrinutim vratima pre pražnjenja.",
+        "Koristite duži program."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Neprijatan miris.",
-      "causes": ["Prljavi filteri.", "Dugo korišćenje programa niske temperature."],
-      "userSteps": ["Očistite filtere.", "Jednom mesečno pokrenite program visoke temperature ili program za čišćenje mašine."],
+      "causes": [
+        "Prljavi filteri.",
+        "Dugo korišćenje programa niske temperature."
+      ],
+      "userSteps": [
+        "Očistite filtere.",
+        "Jednom mesečno pokrenite program visoke temperature ili program za čišćenje mašine."
+      ],
       "callServiceIf": null
     }
   ],
@@ -54,12 +90,18 @@
     {
       "task": "Čišćenje filtera",
       "frequency": "Jednom nedeljno ili po potrebi.",
-      "steps": ["Izvadite donju korpu, okrenite i izvadite filtere, isperite ih pod mlazom vode i vratite dok ne kliknu."]
+      "intervalDays": 7,
+      "steps": [
+        "Izvadite donju korpu, okrenite i izvadite filtere, isperite ih pod mlazom vode i vratite dok ne kliknu."
+      ]
     },
     {
       "task": "Čišćenje prskalica",
       "frequency": "Jednom nedeljno ili kad posuđe nije čisto.",
-      "steps": ["Skinite prskalice, očistite rupice iglom i pod mlazom vode, vratite ih i proverite da se slobodno okreću."]
+      "intervalDays": 7,
+      "steps": [
+        "Skinite prskalice, očistite rupice iglom i pod mlazom vode, vratite ih i proverite da se slobodno okreću."
+      ]
     }
   ],
   "safety": [

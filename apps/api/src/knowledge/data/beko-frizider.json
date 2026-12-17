@@ -15,29 +15,46 @@
   ],
   "errorCodes": [
     {
-      "codes": ["E"],
+      "codes": [
+        "E"
+      ],
       "meaning": "Na displeju zamrzivača: kvar senzora ili drugi kvar.",
-      "userSteps": ["Zapišite brojeve koji se pojavljuju na displeju frižidera; to su kodovi za servis."],
+      "userSteps": [
+        "Zapišite brojeve koji se pojavljuju na displeju frižidera; to su kodovi za servis."
+      ],
       "callService": "ODMAH"
     },
     {
-      "codes": ["!"],
+      "codes": [
+        "!"
+      ],
       "meaning": "U zamrzivač je stavljena topla hrana ili su vrata ostala otvorena.",
-      "userSteps": ["Sačekajte da se hrana ohladi ili pritisnite taster; znak nestaje sam."],
+      "userSteps": [
+        "Sačekajte da se hrana ohladi ili pritisnite taster; znak nestaje sam."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["- -"],
+      "codes": [
+        "- -"
+      ],
       "meaning": "Uključen je režim za odmor; frižider ne hladi aktivno.",
-      "userSteps": ["Isključite režim za odmor ako želite da frižider hladi."],
+      "userSteps": [
+        "Isključite režim za odmor ako želite da frižider hladi."
+      ],
       "callService": "NE"
     }
   ],
   "troubleshooting": [
     {
       "symptom": "Frižider ne radi.",
-      "causes": ["Utikač nije do kraja u utičnici.", "Pregoreo osigurač ili isključen glavni prekidač."],
-      "userSteps": ["Proverite utikač i osigurače."],
+      "causes": [
+        "Utikač nije do kraja u utičnici.",
+        "Pregoreo osigurač ili isključen glavni prekidač."
+      ],
+      "userSteps": [
+        "Proverite utikač i osigurače."
+      ],
       "callServiceIf": "Ako i dalje ne radi."
     },
     {
@@ -47,13 +64,21 @@
         "Uređaj se odmrzava.",
         "Pogrešno podešena temperatura."
       ],
-      "userSteps": ["Sačekajte nekoliko minuta i proverite podešavanje temperature."],
+      "userSteps": [
+        "Sačekajte nekoliko minuta i proverite podešavanje temperature."
+      ],
       "callServiceIf": "Ako kompresor ne krene ni posle toga."
     },
     {
       "symptom": "Temperatura je previsoka ili preniska.",
-      "causes": ["Vrata nisu dobro zatvorena.", "Zaptivka vrata je oštećena.", "Nedavno je stavljena topla hrana."],
-      "userSteps": ["Proverite vrata i zaptivku, podesite temperaturu i dajte uređaju vremena da se stabilizuje."],
+      "causes": [
+        "Vrata nisu dobro zatvorena.",
+        "Zaptivka vrata je oštećena.",
+        "Nedavno je stavljena topla hrana."
+      ],
+      "userSteps": [
+        "Proverite vrata i zaptivku, podesite temperaturu i dajte uređaju vremena da se stabilizuje."
+      ],
       "callServiceIf": null
     },
     {
@@ -72,20 +97,33 @@
     },
     {
       "symptom": "Kondenzacija u frižideru.",
-      "causes": ["Vlažno vreme ili često otvaranje vrata."],
-      "userSteps": ["Držite vrata zatvorena."],
+      "causes": [
+        "Vlažno vreme ili često otvaranje vrata."
+      ],
+      "userSteps": [
+        "Držite vrata zatvorena."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Neprijatan miris.",
-      "causes": ["Prljava unutrašnjost ili otvorena i stara hrana."],
-      "userSteps": ["Očistite unutrašnjost, čuvajte hranu u zatvorenim posudama i bacite hranu kojoj je istekao rok."],
+      "causes": [
+        "Prljava unutrašnjost ili otvorena i stara hrana."
+      ],
+      "userSteps": [
+        "Očistite unutrašnjost, čuvajte hranu u zatvorenim posudama i bacite hranu kojoj je istekao rok."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "Vrata ne mogu da se zatvore.",
-      "causes": ["Pakovanja smetaju vratima.", "Uređaj nije ravno postavljen ili podloga nije čvrsta."],
-      "userSteps": ["Preuredite hranu i poravnajte uređaj na čvrstoj podlozi."],
+      "causes": [
+        "Pakovanja smetaju vratima.",
+        "Uređaj nije ravno postavljen ili podloga nije čvrsta."
+      ],
+      "userSteps": [
+        "Preuredite hranu i poravnajte uređaj na čvrstoj podlozi."
+      ],
       "callServiceIf": null
     },
     {
@@ -94,7 +132,9 @@
         "Zujanje kompresora, šum rashladnog sredstva, ventilator i pucketanje kućišta su normalni.",
         "Topli prednji rubovi i kapanje vode u posudu su normalni."
       ],
-      "userSteps": ["Ništa ne treba raditi."],
+      "userSteps": [
+        "Ništa ne treba raditi."
+      ],
       "callServiceIf": null
     }
   ],
@@ -102,6 +142,7 @@
     {
       "task": "Čišćenje unutrašnjosti",
       "frequency": "Otprilike na svakih 15 dana.",
+      "intervalDays": 15,
       "steps": [
         "Isključite uređaj iz struje.",
         "Operite mlakom vodom sa blagim sapunom ili rastvorom sode bikarbone, pa dobro osušite.",
@@ -111,7 +152,10 @@
     {
       "task": "Rešetka za ventilaciju pozadi",
       "frequency": "Jednom godišnje.",
-      "steps": ["Očistite je suvom krpom."]
+      "intervalDays": 365,
+      "steps": [
+        "Očistite je suvom krpom."
+      ]
     }
   ],
   "safety": [

@@ -17,6 +17,11 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon sf="wrench.and.screwdriver" md="build" />
       </NativeTabs.Trigger>
 
+      <NativeTabs.Trigger name="uredjaji">
+        <NativeTabs.Trigger.Label>Moji uređaji</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="washer" md="kitchen" />
+      </NativeTabs.Trigger>
+
       <NativeTabs.Trigger name="katalog">
         <NativeTabs.Trigger.Label>Katalog</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="square.grid.2x2" md="grid_view" />

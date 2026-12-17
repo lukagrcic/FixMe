@@ -1,8 +1,10 @@
-import { Body, Controller, HttpCode, Inject, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Inject, Post, UseGuards } from '@nestjs/common';
 import { ChatRequestSchema, type ChatRequest } from '@fixme/shared';
+import { AuthGuard } from '../auth/auth.guard.js';
 import { ChatService } from './chat.service.js';
 
 @Controller('chat')
+@UseGuards(AuthGuard)
 export class ChatController {
   constructor(@Inject(ChatService) private readonly chat: ChatService) {}
 

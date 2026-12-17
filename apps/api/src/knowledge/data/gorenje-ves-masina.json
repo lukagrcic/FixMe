@@ -11,7 +11,10 @@
   ],
   "errorCodes": [
     {
-      "codes": ["E:02", "E02"],
+      "codes": [
+        "E:02",
+        "E02"
+      ],
       "meaning": "Greška zaključavanja vrata: vrata nisu potpuno zatvorena.",
       "userSteps": [
         "Proverite da li su vrata dobro zatvorena i da veš nije zaglavljen u gumi vrata.",
@@ -20,7 +23,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:03", "E03"],
+      "codes": [
+        "E:03",
+        "E03"
+      ],
       "meaning": "Greška dotoka vode: mašina ne dobija dovoljno vode.",
       "userSteps": [
         "Proverite da li je slavina (ventil) za vodu otvorena.",
@@ -32,7 +38,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:07", "E07"],
+      "codes": [
+        "E:07",
+        "E07"
+      ],
       "meaning": "Greška odvoda vode: mašina ne može da izbaci vodu.",
       "userSteps": [
         "Očistite filter pumpe.",
@@ -43,7 +52,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:09", "E09"],
+      "codes": [
+        "E:09",
+        "E09"
+      ],
       "meaning": "Mašina je detektovala vodu (curenje) oko sebe.",
       "userSteps": [
         "Isključite i ponovo uključite mašinu.",
@@ -53,7 +65,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:10", "E10"],
+      "codes": [
+        "E:10",
+        "E10"
+      ],
       "meaning": "Greška senzora nivoa vode.",
       "userSteps": [
         "Isključite mašinu iz struje, pa je ponovo uključite.",
@@ -62,7 +77,10 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:11", "E11"],
+      "codes": [
+        "E:11",
+        "E11"
+      ],
       "meaning": "Prepunjavanje vodom: program se prekida, a voda se izbacuje.",
       "userSteps": [
         "Ponovo pokrenite program.",
@@ -71,25 +89,44 @@
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:12", "E12"],
+      "codes": [
+        "E:12",
+        "E12"
+      ],
       "meaning": "Problem sa snagom motora, najčešće zbog zapetljanog ili neravnomerno raspoređenog veša.",
-      "userSteps": ["Ručno raspodelite veš u bubnju.", "Ponovite program."],
+      "userSteps": [
+        "Ručno raspodelite veš u bubnju.",
+        "Ponovite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:22", "E22"],
+      "codes": [
+        "E:22",
+        "E22"
+      ],
       "meaning": "Vrata su zatvorena, ali brava ne može da ih zaključa.",
-      "userSteps": ["Isključite i ponovo uključite mašinu, pa ponovo pokrenite program."],
+      "userSteps": [
+        "Isključite i ponovo uključite mašinu, pa ponovo pokrenite program."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:23", "E23"],
+      "codes": [
+        "E:23",
+        "E23"
+      ],
       "meaning": "Vrata su zatvorena, ali brava ne može da ih otključa.",
-      "userSteps": ["Isključite i ponovo uključite mašinu."],
+      "userSteps": [
+        "Isključite i ponovo uključite mašinu."
+      ],
       "callService": "AKO_SE_PONAVLJA"
     },
     {
-      "codes": ["E:40", "E40"],
+      "codes": [
+        "E:40",
+        "E40"
+      ],
       "meaning": "Napon u mreži je duže vreme bio van opsega 180–260 V.",
       "userSteps": [
         "Proverite napajanje: mašina treba da bude uključena direktno u zidnu utičnicu.",
@@ -98,19 +135,32 @@
       "callService": "NE"
     },
     {
-      "codes": ["E:ULo", "ULo"],
+      "codes": [
+        "E:ULo",
+        "ULo"
+      ],
       "meaning": "Napon u mreži je niži od 180 V.",
-      "userSteps": ["Proverite napajanje. Mašina nastavlja kad se napon vrati u normalu."],
+      "userSteps": [
+        "Proverite napajanje. Mašina nastavlja kad se napon vrati u normalu."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["E:UHi", "UHi"],
+      "codes": [
+        "E:UHi",
+        "UHi"
+      ],
       "meaning": "Napon u mreži je viši od 260 V.",
-      "userSteps": ["Proverite napajanje. Mašina nastavlja kad se napon vrati u normalu."],
+      "userSteps": [
+        "Proverite napajanje. Mašina nastavlja kad se napon vrati u normalu."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["E:Fd", "Fd"],
+      "codes": [
+        "E:Fd",
+        "Fd"
+      ],
       "meaning": "Previše pene u mašini.",
       "userSteps": [
         "Pokrenite program Ispiranje i omekšavanje bez deterdženta, da se veš dobro ispere.",
@@ -119,7 +169,10 @@
       "callService": "NE"
     },
     {
-      "codes": ["E:CLn", "CLn"],
+      "codes": [
+        "E:CLn",
+        "CLn"
+      ],
       "meaning": "Podsetnik da je vreme za čišćenje bubnja (nije kvar).",
       "userSteps": [
         "Očistite fioku za deterdžent i njeno kućište, sito na dovodnom crevu i gumu vrata.",
@@ -129,7 +182,10 @@
       "callService": "NE"
     },
     {
-      "codes": ["E:CLF", "CLF"],
+      "codes": [
+        "E:CLF",
+        "CLF"
+      ],
       "meaning": "Upozorenje da voda sporije otiče nego što treba.",
       "userSteps": [
         "Proverite i očistite filter pumpe.",
@@ -138,22 +194,35 @@
       "callService": "NE"
     },
     {
-      "codes": ["E:AC", "AC"],
+      "codes": [
+        "E:AC",
+        "AC"
+      ],
       "meaning": "Radi funkcija protiv gužvanja veša (nije kvar).",
-      "userSteps": ["Pritisnite taster Uključi/Isključi da prekinete funkciju."],
+      "userSteps": [
+        "Pritisnite taster Uključi/Isključi da prekinete funkciju."
+      ],
       "callService": "NE"
     },
     {
-      "codes": ["E:PF", "PF", "PF-End"],
+      "codes": [
+        "E:PF",
+        "PF",
+        "PF-End"
+      ],
       "meaning": "Bio je nestanak struje; program nastavlja od mesta gde je stao.",
-      "userSteps": ["Proverite napajanje i sačekajte da se program završi."],
+      "userSteps": [
+        "Proverite napajanje i sačekajte da se program završi."
+      ],
       "callService": "NE"
     }
   ],
   "troubleshooting": [
     {
       "symptom": "Displej i dugmad ne reaguju.",
-      "causes": ["Problem sa napajanjem."],
+      "causes": [
+        "Problem sa napajanjem."
+      ],
       "userSteps": [
         "Isključite mašinu iz struje.",
         "Proverite da li napon u utičnici odgovara 220–240 V.",
@@ -163,13 +232,20 @@
     },
     {
       "symptom": "Prikaz vremena na displeju trepće.",
-      "causes": ["Mašina čeka da se program nastavi."],
-      "userSteps": ["Pritisnite Start/Pauza."],
+      "causes": [
+        "Mašina čeka da se program nastavi."
+      ],
+      "userSteps": [
+        "Pritisnite Start/Pauza."
+      ],
       "callServiceIf": null
     },
     {
       "symptom": "U bubnju je ostala voda, mašina ne izbacuje vodu.",
-      "causes": ["Zapušen filter pumpe.", "Presavijeno ili zapušeno odvodno crevo."],
+      "causes": [
+        "Zapušen filter pumpe.",
+        "Presavijeno ili zapušeno odvodno crevo."
+      ],
       "userSteps": [
         "Pokrenite delimični program Centrifuga/Odvod, ili tasterom za centrifugu izaberite samo izbacivanje vode bez centrifuge.",
         "Ako ni to ne radi, očistite filter pumpe i proverite odvodno crevo."
@@ -181,6 +257,7 @@
     {
       "task": "Čišćenje filtera pumpe",
       "frequency": "Jednom mesečno; češće posle pranja vune, jako prljavog ili starog veša.",
+      "intervalDays": 30,
       "steps": [
         "Isključite mašinu iz struje i sačekajte da se voda ohladi.",
         "Ispod poklopca filtera stavite plitku posudu i krpu, jer će iscuriti voda.",
@@ -191,11 +268,15 @@
     {
       "task": "Čišćenje fioke za deterdžent",
       "frequency": "Najmanje dva puta mesečno.",
-      "steps": ["Izvadite fioku, operite je toplom vodom i vratite."]
+      "intervalDays": 15,
+      "steps": [
+        "Izvadite fioku, operite je toplom vodom i vratite."
+      ]
     },
     {
       "task": "Čišćenje bubnja i uklanjanje kamenca",
       "frequency": "Najmanje jednom mesečno ili kad se pojavi E:CLn.",
+      "intervalDays": 30,
       "steps": [
         "Pokrenite program Čišćenje bubnja sa praznim bubnjem, bez deterdženta i omekšivača.",
         "Po želji dodajte oko 2 dl alkoholnog sirćeta ili 15 g (jednu kašiku) sode bikarbone.",
@@ -205,7 +286,10 @@
     {
       "task": "Guma i staklo vrata",
       "frequency": "Posle svakog pranja.",
-      "steps": ["Obrišite gumu i staklo vrata suvom krpom."]
+      "intervalDays": null,
+      "steps": [
+        "Obrišite gumu i staklo vrata suvom krpom."
+      ]
     }
   ],
   "safety": [

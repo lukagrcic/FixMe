@@ -78,6 +78,17 @@ export interface KnowledgeMatch {
   mentionedCodes: ErrorCodeEntry[];
 }
 
+/** Zapis iz uputstva za tačno poznat uređaj (vrsta + marka), inače opšti zapis za vrstu. */
+export function findEntryForDevice(
+  entries: ApplianceKnowledge[],
+  category: string,
+  brand: string | undefined,
+): ApplianceKnowledge | null {
+  const wanted = brand ? normalize(brand) : null;
+  const exact = wanted ? entries.find((e) => e.category === category && e.brand && normalize(e.brand) === wanted) : undefined;
+  return exact ?? entries.find((e) => e.category === category && e.brand === null) ?? null;
+}
+
 /** Bira najbolji zapis za razgovor: marka + uređaj, pa opšti zapis za uređaj, pa samo marka ako je pomenut kod. */
 export function matchKnowledge(entries: ApplianceKnowledge[], messages: ChatMessage[]): KnowledgeMatch | null {
   const userText = messages

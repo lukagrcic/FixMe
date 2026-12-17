@@ -17,7 +17,12 @@
   "troubleshooting": [
     {
       "symptom": "Frižider slabo hladi.",
-      "causes": ["Vrata ne dihtuju ili se često otvaraju.", "Premalo prostora oko frižidera ili prašina pozadi.", "Blokirani otvori za vazduh unutra.", "Mnogo tople hrane odjednom."],
+      "causes": [
+        "Vrata ne dihtuju ili se često otvaraju.",
+        "Premalo prostora oko frižidera ili prašina pozadi.",
+        "Blokirani otvori za vazduh unutra.",
+        "Mnogo tople hrane odjednom."
+      ],
       "userSteps": [
         "Proverite zaptivku i da se vrata sama zatvaraju.",
         "Ostavite prostor iza i iznad frižidera i očistite prašinu pozadi.",
@@ -28,14 +33,29 @@
     },
     {
       "symptom": "Voda na dnu frižidera.",
-      "causes": ["Zapušen otvor za odvod na zadnjem zidu.", "Prelivena odvodna posuda iznad kompresora.", "Oštećena zaptivka vrata."],
-      "userSteps": ["Očistite otvor za odvod plastičnom slamčicom.", "Proverite odvodnu posudu (uređaj isključen iz struje).", "Proverite zaptivku."],
+      "causes": [
+        "Zapušen otvor za odvod na zadnjem zidu.",
+        "Prelivena odvodna posuda iznad kompresora.",
+        "Oštećena zaptivka vrata."
+      ],
+      "userSteps": [
+        "Očistite otvor za odvod plastičnom slamčicom.",
+        "Proverite odvodnu posudu (uređaj isključen iz struje).",
+        "Proverite zaptivku."
+      ],
       "callServiceIf": "Ako voda i dalje curi."
     },
     {
       "symptom": "Led na zadnjem zidu ili u zamrzivaču.",
-      "causes": ["Česta i duga otvaranja vrata.", "Hrana dodiruje zadnji zid.", "Loša zaptivka."],
-      "userSteps": ["Ređe otvarajte vrata, odmaknite hranu i proverite zaptivku.", "Odmrznite uređaj bez oštrih predmeta."],
+      "causes": [
+        "Česta i duga otvaranja vrata.",
+        "Hrana dodiruje zadnji zid.",
+        "Loša zaptivka."
+      ],
+      "userSteps": [
+        "Ređe otvarajte vrata, odmaknite hranu i proverite zaptivku.",
+        "Odmrznite uređaj bez oštrih predmeta."
+      ],
       "callServiceIf": null
     }
   ],
@@ -43,7 +63,10 @@
     {
       "task": "Čišćenje i odvod",
       "frequency": "Redovno.",
-      "steps": ["Isključite iz struje, operite unutrašnjost blagim sredstvom, osušite i proverite da je otvor za odvod prohodan."]
+      "intervalDays": null,
+      "steps": [
+        "Isključite iz struje, operite unutrašnjost blagim sredstvom, osušite i proverite da je otvor za odvod prohodan."
+      ]
     }
   ],
   "safety": [
@@ -52,5 +75,7 @@
     "Ne odmrzavajte oštrim predmetima, grejalicama ni sprejevima.",
     "Kompresor, elektroniku i rashladni sistem popravlja samo servis."
   ],
-  "notes": ["Uobičajeno podešavanje: frižider 4°C, zamrzivač −18°C."]
+  "notes": [
+    "Uobičajeno podešavanje: frižider 4°C, zamrzivač −18°C."
+  ]
 }

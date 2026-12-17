@@ -32,6 +32,20 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FixMe koristi kameru da slika nalepnicu sa podacima uređaja ili skenira QR kod.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FixMe pristupa slikama da biste izabrali sliku računa ili nalepnice uređaja.",
+          "cameraPermission": "FixMe koristi kameru da slikate račun ili nalepnicu uređaja."
+        }
       ]
     ],
     "experiments": {
