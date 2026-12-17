@@ -1,4 +1,5 @@
 import type { AssistantReply, ChatRequest } from '@fixme/shared';
+import { normalize } from '../common/text.js';
 
 /**
  * Tvrda bezbednosna pravila. Važe bez obzira na to šta je AI odgovorio i kakav je profil:
@@ -34,15 +35,6 @@ export const SAFETY_RULES: SafetyRule[] = [
     warning: 'Rad na krovu, dimnjaku ili olucima je rad na visini i opasan je bez zaštitne opreme.',
   },
 ];
-
-/** Mala slova i bez dijakritika, da "gasni", "gasní" i "GASNI" prolaze isto pravilo. */
-export function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/đ/g, 'dj')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
-}
 
 export function findTriggeredRules(text: string): SafetyRule[] {
   const normalized = normalize(text);

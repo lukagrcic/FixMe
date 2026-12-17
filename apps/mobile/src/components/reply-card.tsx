@@ -1,5 +1,5 @@
-import { DIFFICULTY_LABELS, type AssistantReply, type Difficulty } from '@fixme/shared';
-import { StyleSheet, View } from 'react-native';
+import { DIFFICULTY_LABELS, type ChatResponse, type Difficulty } from '@fixme/shared';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
 
@@ -13,8 +13,8 @@ const DIFFICULTY_COLORS: Record<Difficulty, string> = {
   POZOVI_MAJSTORA: '#D63B3B',
 };
 
-/** Prikaz jednog odgovora asistenta: poruka, težina, upozorenja i postupak. */
-export function ReplyCard({ reply }: { reply: AssistantReply }) {
+/** Prikaz jednog odgovora asistenta: poruka, težina, upozorenja, postupak i izvor iz uputstva. */
+export function ReplyCard({ reply }: { reply: ChatResponse }) {
   return (
     <ThemedView type="backgroundElement" style={styles.card}>
       <ThemedText>{reply.message}</ThemedText>
@@ -60,6 +60,21 @@ export function ReplyCard({ reply }: { reply: AssistantReply }) {
           ))}
         </View>
       )}
+
+      {reply.sources.length > 0 && (
+        <View style={styles.sources}>
+          <ThemedText type="small" themeColor="textSecondary">
+            📘 Prema uputstvu proizvođača:
+          </ThemedText>
+          {reply.sources.map((source) => (
+            <Pressable key={source.url} onPress={() => Linking.openURL(source.url)}>
+              <ThemedText type="small" style={styles.sourceLink}>
+                {source.title}
+              </ThemedText>
+            </Pressable>
+          ))}
+        </View>
+      )}
     </ThemedView>
   );
 }
@@ -95,4 +110,6 @@ const styles = StyleSheet.create({
   warningTitle: { color: '#9B1C1C' },
   warningText: { color: '#5C1111' },
   section: { gap: Spacing.half },
+  sources: { gap: Spacing.half, paddingTop: Spacing.one },
+  sourceLink: { color: '#208AEF', textDecorationLine: 'underline' },
 });

@@ -1,0 +1,72 @@
+{
+  "id": "samsung-frizider",
+  "category": "FRIZIDER",
+  "brand": "Samsung",
+  "modelHint": "Samsung frižideri (NoFrost, sa donjim zamrzivačem i side-by-side). Izvor su članci Samsung Srbija podrške.",
+  "sources": [
+    {
+      "title": "Samsung Srbija podrška — Šta treba da preduzmem kada moj frižider ne radi pravilno?",
+      "url": "https://www.samsung.com/rs/support/home-appliances/sta-treba-da-preduzmem-kada-moj-frizider-ne-radi-pravilno"
+    },
+    {
+      "title": "Samsung Srbija podrška — Šta da radim kada voda curi iz odvodne posude frižidera?",
+      "url": "https://www.samsung.com/rs/support/home-appliances/sta-da-radim-kada-voda-curi-iz-odvodne-posude-frizidera"
+    },
+    {
+      "title": "Samsung Srbija podrška — Šta da radim kada ekran na mom frižideru ne reaguje kako treba?",
+      "url": "https://www.samsung.com/rs/support/home-appliances/sta-da-radim-kada-ekran-na-mom-frizideru-ne-reaguje-kako-treba"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["88 88", "8888"],
+      "meaning": "Displej prikazuje sve osmice, a frižider i dalje hladi.",
+      "userSteps": ["Isključite frižider iz struje na 60 sekundi, pa ga ponovo uključite."],
+      "callService": "AKO_SE_PONAVLJA"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Frižider ne hladi ili ne radi kako treba.",
+      "causes": [
+        "Problem sa napajanjem.",
+        "Premalo prostora oko frižidera za odvođenje toplote.",
+        "Frižider nije poravnat.",
+        "Prašina na zadnjoj strani (oko kompresora).",
+        "Blokirani otvori za cirkulaciju vazduha unutra.",
+        "Uključen režim za odmor (frižider ne hladi, a zamrzivač radi)."
+      ],
+      "userSteps": [
+        "Prvo proverite napajanje.",
+        "Ostavite najmanje 10 cm između zadnje strane i zida i oko 5 cm iznad frižidera.",
+        "Otvorite vrata 30–40 cm i pustite ih: treba sama da se zatvore; ako ne, podesite prednje nožice.",
+        "Usisajte prašinu sa zadnje strane jednom do dva puta godišnje.",
+        "Ne stavljajte hranu ispred otvora za vazduh u frižideru i zamrzivaču.",
+        "Ako frižider ne hladi a zamrzivač radi, isključite režim za odmor na displeju (ako ga model ima)."
+      ],
+      "callServiceIf": "Ako problem ostane i posle ovih provera."
+    },
+    {
+      "symptom": "Voda curi sa dna frižidera.",
+      "causes": [
+        "Prelila se odvodna posuda (voda ne isparava), npr. kad je prostorija mnogo hladnija od 2°C ili je vlažnost preko 75%.",
+        "Otvor za odvod je zapušen ili zaleđen.",
+        "Odvodna posuda je oštećena (posuda je prazna, a voda curi)."
+      ],
+      "userSteps": [
+        "Isključite frižider i očistite odvodnu posudu.",
+        "Držite frižider u dobro provetrenom prostoru i ne otvarajte vrata prečesto."
+      ],
+      "callServiceIf": "Ako je otvor za odvod zapušen (to Samsung navodi kao posao za servisera) ili je posuda oštećena."
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje zadnje strane",
+      "frequency": "Jednom do dva puta godišnje.",
+      "steps": ["Isključite frižider iz struje i usisajte prašinu sa zadnje strane, oko kompresora."]
+    }
+  ],
+  "safety": ["Pre čišćenja i provera isključite frižider iz struje."],
+  "notes": []
+}

@@ -1,0 +1,91 @@
+{
+  "id": "opste-ves-masina",
+  "category": "VES_MASINA",
+  "brand": null,
+  "modelHint": "Opšti postupci zajednički za uputstva Gorenje, Beko, Bosch, LG i Samsung mašina za veš. Koristi se kad marka nije poznata; kodovi grešaka se razlikuju po marki, zato ih ovde nema.",
+  "sources": [
+    {
+      "title": "Beko WRE 7512 XWW — Uputstvo za upotrebu (sr-RS)",
+      "url": "https://www.beko.com/content/dam/serbia-rs-aem/serbia-rs-aemProductCatalog/product-documents/7320930002-WRE-7512-XWW/sr-RS-7320930002-MDM2-USER-MANUAL-FILE-sr-RS.pdf"
+    },
+    {
+      "title": "Bosch WGE02400SN — User manual",
+      "url": "https://media3.bosch-home.com/Documents/9001928223_C.pdf"
+    },
+    {
+      "title": "Gorenje — Uputstva za upotrebu mašine za pranje veša (PS22)",
+      "url": "https://partners.gorenje.com/fts/htmlNavodila/859536sr.html"
+    }
+  ],
+  "errorCodes": [],
+  "troubleshooting": [
+    {
+      "symptom": "Mašina ne izbacuje vodu / voda ostaje u bubnju.",
+      "causes": ["Zapušen filter pumpe.", "Presavijeno, zapušeno ili previsoko postavljeno odvodno crevo.", "Zapušen sifon u zidu.", "Previše deterdženta (pena)."],
+      "userSteps": [
+        "Proverite odvodno crevo i sifon.",
+        "Ispraznite preostalu vodu i očistite filter pumpe (vidi održavanje).",
+        "Sledeći put stavite manje deterdženta."
+      ],
+      "callServiceIf": "Ako voda i dalje ne otiče posle čišćenja filtera i provere creva."
+    },
+    {
+      "symptom": "Mašina ne uzima vodu.",
+      "causes": ["Zatvorena slavina.", "Presavijeno dovodno crevo.", "Zapušeno sito na dovodu.", "Slab pritisak ili zamrznuta creva."],
+      "userSteps": ["Otvorite slavinu, ispravite crevo, očistite sito na dovodu (zatvorite slavinu i odvrnite crevo)."],
+      "callServiceIf": "Ako voda i dalje ne ulazi."
+    },
+    {
+      "symptom": "Vrata ne mogu da se otvore.",
+      "causes": ["Program još traje ili je voda u bubnju.", "Temperatura je previsoka.", "Nestanak struje."],
+      "userSteps": [
+        "Ne otvarajte vrata na silu.",
+        "Poništite program ili pokrenite izbacivanje vode, i sačekajte da se mašina ohladi.",
+        "Ako ima ručno otključavanje, koristite ga tek kad je voda izbačena."
+      ],
+      "callServiceIf": "Ako se vrata ne otvaraju ni kad je bubanj prazan."
+    },
+    {
+      "symptom": "Jake vibracije i buka pri centrifugi.",
+      "causes": ["Mašina nije poravnata.", "Transportni vijci nisu uklonjeni.", "Veš je neravnomerno raspoređen ili ga je premalo/previše.", "Strani predmet u pumpi."],
+      "userSteps": ["Poravnajte mašinu nožicama.", "Uklonite transportne vijke.", "Rasporedite veš.", "Očistite filter pumpe."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Previše pene.",
+      "causes": ["Previše deterdženta."],
+      "userSteps": ["Pokrenite ispiranje bez deterdženta; ubuduće dozirajte prema količini veša."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Neprijatan miris iz mašine.",
+      "causes": ["Vlaga i ostaci deterdženta u bubnju, gumi i fioci."],
+      "userSteps": ["Očistite gumu vrata i fioku, pokrenite program čišćenja bubnja i ostavljajte vrata i fioku otvorene posle pranja."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Pražnjenje preostale vode i čišćenje filtera pumpe",
+      "frequency": "Na 1–3 meseca (zavisi od proizvođača) i kad se javi greška odvoda.",
+      "steps": [
+        "Isključite mašinu iz struje i sačekajte da se voda ohladi.",
+        "Otvorite poklopac filtera (obično dole napred) i stavite posudu i krpu.",
+        "Ako postoji tanko crevo za pražnjenje, prvo kroz njega ispustite vodu.",
+        "Polako odvrćite filter u smeru suprotnom od kazaljke, pustite vodu da iscuri, očistite filter i dobro ga zavrnite."
+      ]
+    },
+    {
+      "task": "Čišćenje bubnja",
+      "frequency": "Jednom mesečno do jednom u dva meseca.",
+      "steps": ["Pokrenite program za čišćenje bubnja ili najtopliji program pamuka sa praznim bubnjem i sredstvom za čišćenje mašine."]
+    }
+  ],
+  "safety": [
+    "Pre svakog čišćenja i provere isključite mašinu iz struje.",
+    "Ne otvarajte filter ni vrata dok je u bubnju voda: opasnost od poplave i opekotina.",
+    "Kućište, motor, bravu, pumpu i elektroniku ne otvarajte sami; to radi servis.",
+    "Oštećen kabl menja samo servis ili ovlašćeni električar."
+  ],
+  "notes": ["Za servis zapišite model i serijski broj sa natpisne pločice (najčešće sa unutrašnje strane vrata)."]
+}

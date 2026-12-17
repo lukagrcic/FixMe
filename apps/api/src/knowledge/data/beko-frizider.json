@@ -1,0 +1,127 @@
+{
+  "id": "beko-frizider",
+  "category": "FRIZIDER",
+  "brand": "Beko",
+  "modelHint": "Beko frižideri sa zamrzivačem (izvor: B3RGNE664ZDXB, GN166140LXBR, B7RGNE665ZDS) i Beko Srbija podrška.",
+  "sources": [
+    {
+      "title": "Beko B3RGNE664ZDXB — Uputstvo za upotrebu frižidera",
+      "url": "https://www.beko.com/content/dam/serbia-rs-aem/serbia-rs-aemProductCatalog/product-documents/7287548798-B3RGNE664ZDXB/sr-RS-7287548798-202309150926583-User-Manual---File-Longsl-SI.pdf"
+    },
+    {
+      "title": "Beko Srbija podrška — Zašto se skuplja voda pri dnu frižidera?",
+      "url": "https://www.beko.com/rs-sr/Podr%C5%A1ka/kombinovani-fri%C5%BEider--re%C5%A1avanje-problema--%C4%8Dlanak/za%C5%A1to-se-skuplja-voda-pri-dnu-fri%C5%BEidera"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["E"],
+      "meaning": "Na displeju zamrzivača: kvar senzora ili drugi kvar.",
+      "userSteps": ["Zapišite brojeve koji se pojavljuju na displeju frižidera; to su kodovi za servis."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["!"],
+      "meaning": "U zamrzivač je stavljena topla hrana ili su vrata ostala otvorena.",
+      "userSteps": ["Sačekajte da se hrana ohladi ili pritisnite taster; znak nestaje sam."],
+      "callService": "NE"
+    },
+    {
+      "codes": ["- -"],
+      "meaning": "Uključen je režim za odmor; frižider ne hladi aktivno.",
+      "userSteps": ["Isključite režim za odmor ako želite da frižider hladi."],
+      "callService": "NE"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Frižider ne radi.",
+      "causes": ["Utikač nije do kraja u utičnici.", "Pregoreo osigurač ili isključen glavni prekidač."],
+      "userSteps": ["Proverite utikač i osigurače."],
+      "callServiceIf": "Ako i dalje ne radi."
+    },
+    {
+      "symptom": "Kompresor ne radi.",
+      "causes": [
+        "Posle nestanka struje zaštita odlaže ponovno pokretanje oko 6 minuta.",
+        "Uređaj se odmrzava.",
+        "Pogrešno podešena temperatura."
+      ],
+      "userSteps": ["Sačekajte nekoliko minuta i proverite podešavanje temperature."],
+      "callServiceIf": "Ako kompresor ne krene ni posle toga."
+    },
+    {
+      "symptom": "Temperatura je previsoka ili preniska.",
+      "causes": ["Vrata nisu dobro zatvorena.", "Zaptivka vrata je oštećena.", "Nedavno je stavljena topla hrana."],
+      "userSteps": ["Proverite vrata i zaptivku, podesite temperaturu i dajte uređaju vremena da se stabilizuje."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Voda se skuplja pri dnu frižidera.",
+      "causes": [
+        "Zapušen odvod za kondenzovanu vodu.",
+        "Topao vazduh ulazi jer su vrata dugo otvorena.",
+        "Zaptivka vrata je olabavljena, napukla ili iskrzana."
+      ],
+      "userSteps": [
+        "Izvadite fioke i proverite da li voda izlazi iz odvoda; ako se tu nakupila, odvod je verovatno zapušen.",
+        "Ne ostavljajte vrata dugo otvorena.",
+        "Proverite da nema razmaka između zaptivke i kućišta."
+      ],
+      "callServiceIf": "Ako se voda i dalje skuplja."
+    },
+    {
+      "symptom": "Kondenzacija u frižideru.",
+      "causes": ["Vlažno vreme ili često otvaranje vrata."],
+      "userSteps": ["Držite vrata zatvorena."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Neprijatan miris.",
+      "causes": ["Prljava unutrašnjost ili otvorena i stara hrana."],
+      "userSteps": ["Očistite unutrašnjost, čuvajte hranu u zatvorenim posudama i bacite hranu kojoj je istekao rok."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Vrata ne mogu da se zatvore.",
+      "causes": ["Pakovanja smetaju vratima.", "Uređaj nije ravno postavljen ili podloga nije čvrsta."],
+      "userSteps": ["Preuredite hranu i poravnajte uređaj na čvrstoj podlozi."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Zvuci i topli bočni zidovi.",
+      "causes": [
+        "Zujanje kompresora, šum rashladnog sredstva, ventilator i pucketanje kućišta su normalni.",
+        "Topli prednji rubovi i kapanje vode u posudu su normalni."
+      ],
+      "userSteps": ["Ništa ne treba raditi."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje unutrašnjosti",
+      "frequency": "Otprilike na svakih 15 dana.",
+      "steps": [
+        "Isključite uređaj iz struje.",
+        "Operite mlakom vodom sa blagim sapunom ili rastvorom sode bikarbone, pa dobro osušite.",
+        "Ne koristite abrazivna sredstva, rastvarače, hlor ni paru; vodu držite dalje od osvetljenja i električnih delova."
+      ]
+    },
+    {
+      "task": "Rešetka za ventilaciju pozadi",
+      "frequency": "Jednom godišnje.",
+      "steps": ["Očistite je suvom krpom."]
+    }
+  ],
+  "safety": [
+    "Pre svake popravke isključite uređaj iz struje.",
+    "Rashladno sredstvo R600a je zapaljivo: ne oštećujte rashladni krug.",
+    "Kompresor, rashladni krug i elektronske ploče sme da dira samo ovlašćeni servis.",
+    "Korisnik sme sam da menja ručke, šarke, police, korpe i zaptivke vrata."
+  ],
+  "notes": [
+    "Preporučeno: zamrzivač −18°C i frižider 4°C; kad je u prostoriji preko 30°C, zamrzivač podesite na −20 do −24°C.",
+    "Alarm otvorenih vrata se oglašava posle 60–120 sekundi i prestaje kad se vrata zatvore."
+  ]
+}

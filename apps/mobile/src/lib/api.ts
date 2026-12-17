@@ -1,4 +1,4 @@
-import { AssistantReplySchema, type AssistantReply, type ChatRequest } from '@fixme/shared';
+import { ChatResponseSchema, type ChatRequest, type ChatResponse } from '@fixme/shared';
 import Constants from 'expo-constants';
 
 /**
@@ -17,7 +17,7 @@ export const API_URL = resolveApiUrl();
 
 export class ApiError extends Error {}
 
-export async function sendChat(request: ChatRequest): Promise<AssistantReply> {
+export async function sendChat(request: ChatRequest): Promise<ChatResponse> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}/chat`, {
@@ -33,5 +33,5 @@ export async function sendChat(request: ChatRequest): Promise<AssistantReply> {
   if (!response.ok) {
     throw new ApiError(body?.message ?? `Greška servera (${response.status})`);
   }
-  return AssistantReplySchema.parse(body);
+  return ChatResponseSchema.parse(body);
 }

@@ -1,0 +1,180 @@
+{
+  "id": "gorenje-frizider",
+  "category": "FRIZIDER",
+  "brand": "Gorenje",
+  "modelHint": "Gorenje uspravni kombinovani frižideri sa NoFrost zamrzivačem i digitalnim displejem (MultiFlow, CrispZone, ZeroZone, Wi-Fi ConnectLife). Frižideri bez displeja nemaju kodove grešaka, ali tabela problema važi.",
+  "sources": [
+    {
+      "title": "Gorenje — Detaljna uputstva za upotrebu uspravnog kombinovanog frižidera i zamrzivača (sr)",
+      "url": "https://partners.gorenje.com/fts/htmlNavodila/859631sr.html"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["HI"],
+      "meaning": "Temperatura u frižideru ili zamrzivaču je previsoka (alarm); može i posle dužeg nestanka struje.",
+      "userSteps": [
+        "Pritisnite taster za isključivanje alarma; displej pokazuje najvišu izmerenu temperaturu.",
+        "Proverite da su vrata dobro zatvorena, da zaptivka nije prljava ili oštećena i da niste stavili mnogo tople hrane odjednom.",
+        "Sačekajte da se uređaj ohladi; alarm se ne javlja prvih 24 sata posle uključivanja."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["PF"],
+      "meaning": "Struja je dugo bila isključena, pa se uređaj zagrejao do temperature alarma.",
+      "userSteps": [
+        "Pritisnite taster za isključivanje alarma, pa još jednom da obrišete poruku.",
+        "Ne otvarajte zamrzivač ako je struje nestalo na više od 16 sati; zamrznutu hranu odmah iskoristite ili je ohladite na drugi način."
+      ],
+      "callService": "NE"
+    },
+    {
+      "codes": ["E0", "E8"],
+      "meaning": "Dugmad na dodir ne reaguju; uređaj radi u bezbednom režimu.",
+      "userSteps": [],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E1", "E2"],
+      "meaning": "Kvar senzora temperature; uređaj radi u bezbednom režimu.",
+      "userSteps": [],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E3"],
+      "meaning": "Kvar Wi-Fi modula; uređaj radi kao običan frižider.",
+      "userSteps": [],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E4"],
+      "meaning": "Kvar ventilatora u tom odeljku.",
+      "userSteps": ["Prebacite hranu na hladno mesto i isključite uređaj."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E5"],
+      "meaning": "Kvar ventilatora kondenzatora.",
+      "userSteps": ["Prebacite hranu na hladno mesto i isključite uređaj."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E9"],
+      "meaning": "Vrata su predugo bila otvorena.",
+      "userSteps": ["Zatvorite vrata."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["LL"],
+      "meaning": "Uključena je zaštita od dece (zaključani tasteri).",
+      "userSteps": ["Isključite je istovremenim držanjem odgovarajuća dva tastera 2 sekunde (vidi uputstvo modela)."],
+      "callService": "NE"
+    },
+    {
+      "codes": ["CL", "dF"],
+      "meaning": "Uključeno je ručno odmrzavanje (CL na displeju frižidera, dF na displeju zamrzivača); nije kvar.",
+      "userSteps": ["Sačekajte; funkcija se sama isključi kad završi."],
+      "callService": "NE"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Uređaj ne radi posle uključivanja u struju.",
+      "causes": ["Nema struje u utičnici ili uređaj nije uključen."],
+      "userSteps": ["Proverite utičnicu i da je uređaj uključen."],
+      "callServiceIf": "Ako i dalje ne radi."
+    },
+    {
+      "symptom": "Hlađenje radi neprekidno dugo vremena.",
+      "causes": [
+        "Visoka temperatura prostorije.",
+        "Vrata se često otvaraju ili su ostala otvorena.",
+        "Vrata ne dihtuju (strani predmet, spuštena vrata, oštećena zaptivka).",
+        "Odjednom je stavljeno mnogo sveže hrane."
+      ],
+      "userSteps": ["Ređe otvarajte vrata, proverite da se dobro zatvaraju i da je zaptivka čista i čitava, i ne stavljajte mnogo hrane odjednom."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Mnogo leda na zadnjem zidu frižidera.",
+      "causes": ["Česta ili duga otvaranja vrata.", "Stavljena topla hrana.", "Hrana ili posude dodiruju zadnji zid.", "Vrata ne dihtuju."],
+      "userSteps": ["Topla jela ohladite pre stavljanja.", "Odmaknite hranu od zadnjeg zida.", "Očistite ili zamenite prljavu ili oštećenu zaptivku."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Led ili inje u zamrzivaču.",
+      "causes": ["Vrata ostavljena otvorena ili se često otvaraju.", "Vrata nisu dobro zatvorena; zaptivka prljava, oštećena ili pomerena."],
+      "userSteps": ["Dobro zatvarajte vrata i proverite zaptivku.", "Odmrznite ručno (funkcijom ručnog odmrzavanja)."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Kondenzacija (kapljice) na polici iznad fioka.",
+      "causes": ["Normalno pri velikoj vrućini i vlažnosti napolju."],
+      "userSteps": ["Češće čistite fioke i brišite kapljice, podesite regulator vlage i držite hranu u zatvorenoj ambalaži."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Voda curi iz frižidera.",
+      "causes": ["Zapušen otvor za odvod vode.", "Voda kaplje pored kanala za sakupljanje."],
+      "userSteps": ["Očistite otvor za odvod, npr. plastičnom slamčicom.", "Debeo led odmrznite ručno."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "LED svetlo ne radi.",
+      "causes": ["Kvar osvetljenja."],
+      "userSteps": ["Ne popravljajte LED svetlo sami: opasnost od visokog napona."],
+      "callServiceIf": "Uvek."
+    },
+    {
+      "symptom": "Zvuci iz frižidera.",
+      "causes": [
+        "Kompresor i protok rashladnog sredstva su glasniji posle uključivanja; to je normalno i vremenom se smanjuje.",
+        "Buka se privremeno pojačava pri intenzivnom zamrzavanju, čestom otvaranju vrata ili velikom punjenju.",
+        "Lupanje ili zveckanje znači da uređaj nije ravno postavljen, dodiruje zid ili drugi uređaj, ili se konzerve i flaše udaraju."
+      ],
+      "userSteps": ["Poravnajte uređaj, odmaknite ga od zida i susednih uređaja i razmaknite flaše."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje",
+      "frequency": "Po potrebi.",
+      "steps": [
+        "Isključite uređaj iz struje.",
+        "Spolja: voda ili blaga sapunica. Unutra i pribor: razblaženo tečno sredstvo u toploj vodi, po želji sa malo sirćeta.",
+        "Ne koristite abrazivna sredstva, kiseline ni rastvarače; unutrašnje delove ne perite u mašini za sudove."
+      ]
+    },
+    {
+      "task": "Otvor za odvod vode",
+      "frequency": "Držite ga stalno prohodnim.",
+      "steps": ["Ako voda curi, očistite otvor plastičnom slamčicom."]
+    },
+    {
+      "task": "Uklanjanje leda",
+      "frequency": "Kad je sloj leda deblji od 3–5 mm.",
+      "steps": [
+        "Kod NoFrost modela pokrenite ručno odmrzavanje kombinacijom tastera iz uputstva; funkcija se sama isključi.",
+        "Ne koristite oštre predmete, sprejeve ni mehanička pomagala za odmrzavanje."
+      ]
+    },
+    {
+      "task": "Kondenzator (rešetka pozadi)",
+      "frequency": "Povremeno.",
+      "steps": ["Kod modela sa kondenzatorom pozadi, prašinu skinite mekom nemetalnom četkom ili usisivačem."]
+    }
+  ],
+  "safety": [
+    "Pre čišćenja i bilo kakvog rada isključite uređaj iz struje.",
+    "Oštećen kabl sme da zameni samo proizvođač, servis ili kvalifikovano lice.",
+    "Rashladno sredstvo R600a je zapaljivo: ne oštećujte rashladni krug; ako gas curi, provetrite prostoriju, isključite uređaj i pozovite servis.",
+    "Posle transporta uređaj neka stoji uspravno oko 2 sata pre uključivanja.",
+    "Ne koristite produžni kabl."
+  ],
+  "notes": [
+    "Preporučeno: frižider 4°C (opseg +1 do +9°C), zamrzivač −18°C (opseg −16 do −24°C).",
+    "Uređaj ne treba da stoji u prostoriji gde temperatura pada ispod 5°C."
+  ]
+}

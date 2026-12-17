@@ -13,7 +13,8 @@
     "test:api": "npm run build:shared && npm run test -w api",
     "typecheck": "npm run build:shared && npx tsc --noEmit -p apps/api && npx tsc --noEmit -p apps/mobile",
     "docker:up": "docker compose up --build",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "knowledge:sql": "node apps/api/scripts/knowledge-to-sql.mjs"
   },
   "engines": {
     "node": "^22.22.3 || >=24.15.0"

@@ -1,0 +1,158 @@
+{
+  "id": "beko-ves-masina",
+  "category": "VES_MASINA",
+  "brand": "Beko",
+  "modelHint": "Beko mašine za veš (izvor: WRE 7512 XWW / XAW, 7 kg). Uputstvo nema tabelu kodova grešaka; ima poruke na displeju i tabelu rešavanja problema koje važe za većinu Beko modela.",
+  "sources": [
+    {
+      "title": "Beko WRE 7512 XWW — Uputstvo za upotrebu (sr-RS)",
+      "url": "https://www.beko.com/content/dam/serbia-rs-aem/serbia-rs-aemProductCatalog/product-documents/7320930002-WRE-7512-XWW/sr-RS-7320930002-MDM2-USER-MANUAL-FILE-sr-RS.pdf"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["Con"],
+      "meaning": "Uključena je zaštita od dece; pojavljuje se kad se okrene dugme ili pritisne taster.",
+      "userSteps": ["Isključite zaštitu od dece kombinacijom tastera opisanom u uputstvu za vaš model."],
+      "callService": "NE"
+    },
+    {
+      "codes": ["COF"],
+      "meaning": "Zaštita od dece je isključena.",
+      "userSteps": [],
+      "callService": "NE"
+    },
+    {
+      "codes": ["End"],
+      "meaning": "Program je završen.",
+      "userSteps": [],
+      "callService": "NE"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Program ne može da se pokrene ili izabere.",
+      "causes": ["Mašina je prešla u samozaštitu zbog problema sa napajanjem (napon, pritisak vode)."],
+      "userSteps": ["Okrenite dugme na drugi program da poništite, pa ponovo izaberite željeni program."],
+      "callServiceIf": "Ako se problem nastavi."
+    },
+    {
+      "symptom": "U novoj mašini ima malo vode.",
+      "causes": ["Ostatak vode iz fabričke kontrole kvaliteta."],
+      "userSteps": ["Ništa ne treba raditi; to nije kvar i nije štetno."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Mašina jako vibrira ili je bučna.",
+      "causes": [
+        "Mašina nije ravno postavljena.",
+        "Tvrd predmet u filteru pumpe.",
+        "Transportni vijci nisu uklonjeni.",
+        "Premalo ili previše veša.",
+        "Mašina dodiruje neki predmet."
+      ],
+      "userSteps": [
+        "Podesite nožice da mašina stoji ravno.",
+        "Očistite filter pumpe.",
+        "Uklonite transportne vijke.",
+        "Dodajte veš ili izvadite deo i ručno ga rasporedite.",
+        "Proverite da mašina ništa ne dodiruje."
+      ],
+      "callServiceIf": "Ako vibracije ostanu i posle ovih provera."
+    },
+    {
+      "symptom": "Mašina je stala ubrzo posle pokretanja.",
+      "causes": ["Privremeni pad napona."],
+      "userSteps": ["Sačekajte; mašina nastavlja kad se napon vrati u normalu."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Preostalo vreme na displeju se ne smanjuje.",
+      "causes": [
+        "Mašina čeka da uzme dovoljno vode.",
+        "Mašina čeka da voda dostigne izabranu temperaturu.",
+        "Tokom centrifuge je uključena zaštita od neravnomerno raspoređenog veša."
+      ],
+      "userSteps": ["Sačekajte; kod centrifuge ručno rasporedite veš i ponovo pokrenite centrifugu."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Mašina preskače na centrifugu ili veš ostaje mokar.",
+      "causes": ["Veš je neravnomerno raspoređen pa je centrifuga preskočena.", "Previše pene je aktiviralo sistem za upijanje pene."],
+      "userSteps": ["Rasporedite veš i ponovo pokrenite centrifugu.", "Koristite preporučenu količinu deterdženta."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Pena izlazi iz fioke za deterdžent.",
+      "causes": ["Previše deterdženta."],
+      "userSteps": [
+        "Pomešajte jednu kašiku omekšivača sa oko pola litra vode i sipajte u pregradu za glavno pranje.",
+        "Ubuduće dozirajte deterdžent prema programu i količini veša, i smanjite ga ako koristite dodatna sredstva (odstranjivače fleka, izbeljivače)."
+      ],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Lampica vrata trepće i vrata ne mogu da se otvore.",
+      "causes": ["Vrata su zaključana jer je nivo vode u bubnju previsok."],
+      "userSteps": ["Ne otvarajte vrata na silu. Poništite program da mašina izbaci vodu, pa otvorite vrata."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Pražnjenje preostale vode i čišćenje filtera pumpe",
+      "frequency": "Na svaka 3 meseca ili kad se filter zapuši; obavezno i pre transporta i pre mraza.",
+      "steps": [
+        "Isključite mašinu i izvucite utikač. Sačekajte da se voda ohladi, jer može biti i do 90°C.",
+        "Otvorite poklopac filtera.",
+        "Ako mašina ima crevo za hitno pražnjenje: izvucite ga, stavite veliku posudu ispod, skinite čep i pustite vodu; kad se posuda napuni, vratite čep i ponovite dok se voda ne izbaci. Zatvorite crevo i vratite ga na mesto.",
+        "Ako nema creva: stavite veliku posudu ispred filtera i polako odvrćite filter u smeru suprotnom od kazaljke dok voda ne počne da teče; kad iscuri, izvadite filter. Držite krpu pri ruci.",
+        "Očistite filter od nečistoće i dlačica oko propelera pumpe.",
+        "Vratite filter i zatvorite poklopac."
+      ]
+    },
+    {
+      "task": "Čišćenje dovodnih filtera vode",
+      "frequency": "Kad se zaprljaju.",
+      "steps": [
+        "Zatvorite slavine.",
+        "Odvrnite navrtke dovodnih creva.",
+        "Filtere na ventilima na zadnjoj strani mašine očistite četkicom; ako su jako prljavi, izvucite ih kleštima.",
+        "Filtere na kraju creva (kod slavine) izvadite zajedno sa zaptivkama i isperite pod mlazom vode.",
+        "Vratite zaptivke i filtere i rukom zategnite navrtke."
+      ]
+    },
+    {
+      "task": "Čišćenje fioke za deterdžent",
+      "frequency": "Na svakih 4–5 pranja, ili kad se u pregradi za omekšivač nakupi više ostataka nego obično.",
+      "steps": [
+        "Podignite zadnji deo sifona i izvadite ga.",
+        "Fioku i sifon operite u sudoperi sa dosta mlake vode (rukavice ili četka).",
+        "Vratite sifon i pritisnite prednji deo dok ne klikne."
+      ]
+    },
+    {
+      "task": "Čišćenje bubnja i vrata",
+      "frequency": "Na svaka 2 meseca.",
+      "steps": [
+        "Pokrenite program za čišćenje bubnja sa praznom mašinom.",
+        "Ako nema takvog programa: Pamuk 90 sa opcijom dodatne vode ili dodatnog ispiranja, bez veša, uz do 100 g sredstva za kamenac u prahu ili jednu tabletu u pregradi 2.",
+        "Posle toga osušite fioku krpom i ostavite vrata otvorena da se unutrašnjost osuši.",
+        "Mrlje od rđe čistite sredstvom za nerđajući čelik; nikad žičanom vunom ili abrazivom."
+      ]
+    }
+  ],
+  "safety": [
+    "Pre instalacije, održavanja, čišćenja ili popravke isključite mašinu iz struje.",
+    "Mašinu ne popravljajte sami; električne radove i popravke obavlja ovlašćeni servis.",
+    "Ne koristite neispravnu mašinu zbog opasnosti od strujnog udara.",
+    "Oštećen kabl sme da zameni samo proizvođač, servis ili kvalifikovani električar.",
+    "Utikač vadite držeći utikač, nikad za kabl i nikad mokrim rukama.",
+    "Ne otvarajte vrata i ne vadite filter pumpe dok je voda u bubnju: opasnost od poplave i opekotina vrelom vodom.",
+    "Mašinu ne perite mlazom vode."
+  ],
+  "notes": [
+    "Pre prve upotrebe uklonite ojačanje ambalaže i transportne vijke; sačuvajte ih i vratite pre svakog selidbe.",
+    "Pre transporta isključite mašinu, odvojite creva i ispraznite svu preostalu vodu."
+  ]
+}

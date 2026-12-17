@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { KnowledgeSourceSchema } from './knowledge.js';
 import { UserProfileSchema } from './profile.js';
 
 /** Težina popravke. POZOVI_MAJSTORA znači da korisnik ne treba sam da radi popravku. */
@@ -51,3 +52,12 @@ export const AssistantReplySchema = z.object({
   safetyWarnings: z.array(z.string()),
 });
 export type AssistantReply = z.infer<typeof AssistantReplySchema>;
+
+/**
+ * Ono što backend vraća klijentu: odgovor AI-ja + izvori iz baze uputstava koje je backend ubacio u prompt.
+ * sources ne generiše model, već backend, pa se ne može izmisliti.
+ */
+export const ChatResponseSchema = AssistantReplySchema.extend({
+  sources: z.array(KnowledgeSourceSchema),
+});
+export type ChatResponse = z.infer<typeof ChatResponseSchema>;

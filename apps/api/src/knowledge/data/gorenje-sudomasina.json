@@ -1,0 +1,201 @@
+{
+  "id": "gorenje-sudomasina",
+  "category": "SUDOMASINA",
+  "brand": "Gorenje",
+  "modelHint": "Gorenje mašine za pranje sudova sa kodovima oblika Fxx (izvor: GV661C60). Neki drugi Gorenje modeli koriste kodove E1–E6, čije se značenje razlikuje.",
+  "sources": [
+    {
+      "title": "Gorenje GV661C60 — Uputstva za rad mašine za pranje sudova (sr)",
+      "url": "https://www.kuecheco.at/PIM/E-Geraete/gorenje/geschirrspueler/737576/pdfs/737576-10-user_manual-Serbisch.pdf"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["F10"],
+      "meaning": "Prepunjavanje vodom.",
+      "userSteps": ["Očistite pumpu za odvod (vidi održavanje)."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["F11"],
+      "meaning": "Greška na priključku odvoda.",
+      "userSteps": ["Uradite provere iz problema „Voda ostaje u mašini”: filteri, pumpa, odvodno crevo."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["F12"],
+      "meaning": "Greška na dovodu vode.",
+      "userSteps": ["Proverite da je ventil za vodu otvoren.", "Očistite filter na dovodnom crevu ako je zapušen."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["F40"],
+      "meaning": "Ventil za vodu propušta.",
+      "userSteps": ["Zatvorite ventil za vodu."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["F52"],
+      "meaning": "Greška nivoa vode.",
+      "userSteps": ["Očistite fini i grubi filter i proverite filter na dovodnom crevu."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["F54"],
+      "meaning": "Aktivirala se zaštita od prelivanja; mašina izbacuje vodu i prekida dotok.",
+      "userSteps": ["Zatvorite dovod vode."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["F56"],
+      "meaning": "Greška prskalice (elise).",
+      "userSteps": [],
+      "callService": "ODMAH"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Dugmad ne reaguju.",
+      "causes": ["Pritisnuta su prebrzo posle otvaranja vrata.", "Dugmad su prljava.", "Vrata su zatvorena (dugmad rade samo kad su vrata otvorena)."],
+      "userSteps": ["Sačekajte pa probajte ponovo.", "Obrišite dugmad suvom ili blago vlažnom krpom.", "Otvorite vrata."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Vrata ne mogu da se zatvore ili brava ne klikne.",
+      "causes": ["Korpe nisu vodoravne ili posuđe smeta.", "Brava automatskog otvaranja vrata nije vraćena u položaj."],
+      "userSteps": [
+        "Postavite korpe vodoravno i preuredite posuđe.",
+        "Otvorite vrata, držite taster za automatsko otvaranje vrata dok ne zatrepće (oko 60 s), sačekajte da prestane, zatvorite vrata i proverite da brava klikne."
+      ],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Mašina ne počinje sa radom.",
+      "causes": ["Vrata nisu potpuno zatvorena.", "Pregoreo osigurač, utikač nije u utičnici ili je ventil za vodu zatvoren."],
+      "userSteps": ["Zatvorite vrata i sačekajte.", "Proverite osigurač, utikač i ventil za vodu."],
+      "callServiceIf": "Ako postoji prelivanje ili curenje: zatvorite ventil, izvucite utikač i pozovite servis."
+    },
+    {
+      "symptom": "Pumpa za odvod zuji i ne prestaje ni kad se mašina isključi.",
+      "causes": ["Kvar."],
+      "userSteps": ["Zatvorite ventil za vodu i izvucite utikač."],
+      "callServiceIf": "Odmah."
+    },
+    {
+      "symptom": "Prskalice se ne okreću.",
+      "causes": ["Posuđe ih blokira.", "Zapušene rupice ili ležajevi."],
+      "userSteps": ["Preuredite posuđe.", "Skinite prskalice i očistite rupice iglom ili sličnim predmetom."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Posuđe nije čisto.",
+      "causes": [
+        "Pogrešan program.",
+        "Pogrešna količina ili star deterdžent.",
+        "Mašina je pretrpana ili posuđe nije stabilno.",
+        "Filteri nisu dobro postavljeni ili nedostaje zaštita odvoda."
+      ],
+      "userSteps": [
+        "Za jako prljavo posuđe koristite program sa višom temperaturom, npr. Intenzivni.",
+        "Dozirajte deterdžent prema tvrdoći vode; izbegavajte velika pakovanja koja dugo stoje.",
+        "Ne prekrivajte tanjire velikim činijama; učvrstite nestabilno posuđe.",
+        "Proverite da je ručica filtera zaključana i da je obojena zaštita odvoda na svom mestu."
+      ],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Bele naslage, pruge ili so curi.",
+      "causes": ["Poklopac posude za so nije dobro zatvoren.", "Pogrešno podešena tvrdoća vode ili doza sredstva za ispiranje.", "Ponestalo je soli.", "Uključena je opcija TAB, a potrebna je so."],
+      "userSteps": ["Dobro zatvorite poklopac za so.", "Podesite omekšivač i sredstvo za ispiranje.", "Dosipajte so.", "Isključite TAB i dosipajte so i sredstvo za ispiranje."],
+      "callServiceIf": "Ako so i dalje curi."
+    },
+    {
+      "symptom": "Lepljiv ili plavičast sloj na posuđu.",
+      "causes": ["Previše sredstva za ispiranje."],
+      "userSteps": ["Smanjite dozu; kod veoma meke vode razblažite sredstvo za ispiranje vodom 50:50."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Kapljice vode (fleke) na posuđu.",
+      "causes": ["Premalo sredstva za ispiranje."],
+      "userSteps": ["Povećajte dozu sredstva za ispiranje."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Voda ostaje u mašini.",
+      "causes": ["Zapušeni ili loše postavljeni filteri.", "Nečistoća u pumpi za odvod.", "Nedostaje zaštita odvoda.", "Presavijeno ili zapušeno odvodno crevo."],
+      "userSteps": [
+        "Očistite fini i grubi filter i proverite da su pravilno postavljeni.",
+        "Očistite pumpu za odvod.",
+        "Vratite obojenu zaštitu odvoda.",
+        "Ispravite crevo; ako je zapušeno, odvojite ga na sifonu i očistite (unutrašnji prečnik najmanje 14 mm)."
+      ],
+      "callServiceIf": "Ako voda i dalje ostaje."
+    },
+    {
+      "symptom": "Neprijatan miris iz mašine.",
+      "causes": ["Dugo korišćenje programa niske temperature.", "Nakupljena masnoća ili prljavština oko zaptivki."],
+      "userSteps": ["Jednom mesečno pokrenite program visoke temperature ili program samočišćenja.", "Očistite zaptivke i uglove četkom i sredstvom koje ne peni."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Posuđe nije dovoljno suvo.",
+      "causes": ["Automatsko otvaranje vrata nije uključeno.", "Mašina nije puna.", "Nema ili je premalo sredstva za ispiranje.", "Uključena je opcija TAB."],
+      "userSteps": ["Uključite automatsko otvaranje vrata.", "Napunite mašinu.", "Dosipajte ili povećajte sredstvo za ispiranje.", "Isključite TAB i dosipajte so i sredstvo za ispiranje."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje filtera",
+      "frequency": "Po potrebi; fini filter se delimično ispira sam u svakom ciklusu.",
+      "steps": [
+        "Grubi filter: podignite ručicu, izvadite ga, ispraznite i vratite.",
+        "Fini filter: okrenite ručicu u smeru suprotnom od kazaljke i izvadite ga zajedno sa grubim filterom.",
+        "Pri vraćanju proverite zaptivku i okrenite ručicu u smeru kazaljke dok se ne zaključa (ručica gleda pravo napred)."
+      ]
+    },
+    {
+      "task": "Čišćenje prskalica",
+      "frequency": "Kad se ne okreću ili posuđe nije čisto.",
+      "steps": [
+        "Donju prskalicu povucite pravo nagore.",
+        "Za gornju izvucite gornju korpu i odvrnite ležaj u smeru suprotnom od kazaljke.",
+        "Rupice (i one sa donje strane) očistite iglom i prskalice dobro vratite."
+      ]
+    },
+    {
+      "task": "Čišćenje filtera na dovodnom crevu",
+      "frequency": "Kod greške dovoda vode (F12).",
+      "steps": [
+        "Zatvorite ventil za vodu i izvucite utikač.",
+        "Odvrnite dovodno crevo, izvadite i očistite filter.",
+        "Vratite filter sa pravilno postavljenom zaptivkom i zavrnite crevo.",
+        "Vratite vodu i struju i proverite da ne curi."
+      ]
+    },
+    {
+      "task": "Uklanjanje kamenca",
+      "frequency": "Kad se zbog tvrde vode nakupi kamenac.",
+      "steps": ["Pokrenite program samočišćenja sa praznom mašinom i dve kašičice limunske kiseline u posudi za deterdžent (ili specijalno sredstvo za čišćenje mašine)."]
+    },
+    {
+      "task": "So",
+      "frequency": "Kad se upali indikator.",
+      "steps": [
+        "Koristite samo so za mašine za sudove (do 630 g); samo prvi put prvo sipajte oko 1 litar vode.",
+        "Obrišite prosutu so i odmah pokrenite program, da se spreče fleke od korozije."
+      ]
+    }
+  ],
+  "safety": [
+    "Pre čišćenja, uklanjanja zapušenja ili rada kod pumpe isključite glavni prekidač i izvucite utikač.",
+    "Pre čišćenja filtera na dovodu zatvorite ventil za vodu.",
+    "Deterdžent je korozivan; ne dozvolite deci da se igraju mašinom.",
+    "Nikad ne sipajte deterdžent u posudu za so: uništava omekšivač vode.",
+    "Mašinu ne koristite bez filtera.",
+    "Ne koristite produžni kabl; kabl i popravke vezane za bezbednost menja samo ovlašćeno lice.",
+    "Koristite samo deterdžent za mašine, ne tečnost za ručno pranje sudova (stvara penu)."
+  ],
+  "notes": ["Bilo koja poruka o grešci briše se pritiskom na bilo koji taster."]
+}

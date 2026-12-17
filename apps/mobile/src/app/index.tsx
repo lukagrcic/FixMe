@@ -1,4 +1,4 @@
-import type { AssistantReply, ChatMessage } from '@fixme/shared';
+import type { AssistantReply, ChatMessage, ChatResponse } from '@fixme/shared';
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -22,7 +22,7 @@ import { useProfile } from '@/lib/profile-context';
 
 type Entry =
   | { id: string; role: 'user'; text: string }
-  | { id: string; role: 'assistant'; reply: AssistantReply };
+  | { id: string; role: 'assistant'; reply: ChatResponse };
 
 /** Tekst odgovora koji se šalje nazad modelu kao istorija razgovora. */
 function replyToHistory(reply: AssistantReply): string {

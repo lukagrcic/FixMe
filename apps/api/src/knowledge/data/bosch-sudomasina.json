@@ -1,0 +1,180 @@
+{
+  "id": "bosch-sudomasina",
+  "category": "SUDOMASINA",
+  "brand": "Bosch",
+  "modelHint": "Bosch mašine za pranje sudova. Novija generacija prikazuje kodove oblika E:xx-xx (izvor: SRI4HKS53E, uputstvo na srpskom); starije prikazuju kratke kodove tipa E15 ili E24.",
+  "sources": [
+    {
+      "title": "Bosch SRI4HKS53E — Uputstvo za upotrebu mašine za pranje posuđa (sr)",
+      "url": "https://media3.bsh-group.com/Documents/9001671417_C.pdf"
+    },
+    {
+      "title": "Bosch podrška — Greška E15 na mašini za pranje sudova",
+      "url": "https://bosch-home.com/us/service/get-support/support-selfhelp-dishwasher-error-e15"
+    },
+    {
+      "title": "Bosch podrška — Greška E24 na mašini za pranje sudova",
+      "url": "https://www.bosch-home.com/kz/servis/poluchit-pomosh/posudomoyechnaya-mashina-oshibka-e24"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["E:20-60"],
+      "meaning": "Grejač je obložen kamencem.",
+      "userSteps": [
+        "Očistite kamenac programom za održavanje (Machine Care) i sredstvom odobrenim za mašine za sudove.",
+        "Ubuduće koristite so i podesite tvrdoću vode da omekšivač radi."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:30-00", "E:31-00"],
+      "meaning": "Aktivirala se zaštita od prelivanja vode.",
+      "userSteps": ["Zatvorite slavinu za vodu."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E:32-00"],
+      "meaning": "Problem sa dotokom vode.",
+      "userSteps": [
+        "Proverite da dovodno crevo nije presavijeno.",
+        "Proverite da je slavina otvorena i da nije zapušena kamencem; protok treba da bude najmanje 10 litara u minuti.",
+        "Očistite sita na dovodu vode."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:34-00"],
+      "meaning": "Voda stalno ulazi u mašinu.",
+      "userSteps": ["Zatvorite slavinu za vodu."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E:61-02"],
+      "meaning": "Pumpa za otpadnu vodu je blokirana ili njen poklopac nije pričvršćen.",
+      "userSteps": ["Očistite pumpu za otpadnu vodu i pravilno vratite poklopac (vidi održavanje)."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:61-03"],
+      "meaning": "Voda ne otiče.",
+      "userSteps": [
+        "Proverite da odvodno crevo nije presavijeno ili zapušeno.",
+        "Proverite da priključak na sifonu nije zatvoren.",
+        "Proverite da je poklopac pumpe pričvršćen."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:90-01"],
+      "meaning": "Napon u mreži je prenizak.",
+      "userSteps": ["Neka električar proveri napajanje."],
+      "callService": "NE"
+    },
+    {
+      "codes": ["E:92-40"],
+      "meaning": "Filteri su prljavi ili zapušeni.",
+      "userSteps": ["Očistite filtere (vidi održavanje)."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E15", "F15"],
+      "meaning": "Aktivirao se sistem zaštite od curenja (AquaStop): u donjem delu mašine je detektovana voda.",
+      "userSteps": ["Zatvorite slavinu za vodu i isključite mašinu. Proizvođač ne preporučuje da ovo rešavate sami."],
+      "callService": "ODMAH"
+    },
+    {
+      "codes": ["E24"],
+      "meaning": "Mašina ne izbacuje vodu: odvodno crevo je zapušeno ili presavijeno, ili je pumpa blokirana.",
+      "userSteps": [
+        "Isključite mašinu i izvucite utikač. Pazite, voda koja iscuri može biti vrela.",
+        "Proverite da odvodno crevo nije presavijeno, prignječeno ili uvrnuto.",
+        "Olabavite obujmicu na sifonu, pažljivo skinite crevo (ostaće malo vode), očistite crevo i priključak na sifonu, pa crevo vratite i proverite da ne curi.",
+        "Ako je pumpa blokirana, očistite je; pazite na komadiće stakla."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Bilo koji drugi kod greške.",
+      "causes": ["Tehnička greška."],
+      "userSteps": [
+        "Isključite mašinu, izvucite utikač ili isključite osigurač.",
+        "Sačekajte najmanje 2 minuta, pa vratite napajanje."
+      ],
+      "callServiceIf": "Ako se kod ponovo pojavi; servisu javite tačan kod."
+    },
+    {
+      "symptom": "Posle programa ostaje voda u mašini.",
+      "causes": ["Zapušeni filteri.", "Presavijeno ili zapušeno odvodno crevo.", "Blokirana pumpa ili poklopac pumpe nije pričvršćen."],
+      "userSteps": ["Očistite filtere.", "Proverite odvodno crevo i priključak na sifonu.", "Očistite pumpu za otpadnu vodu."],
+      "callServiceIf": "Ako voda i dalje ostaje."
+    },
+    {
+      "symptom": "Svetli indikator za so ili sredstvo za ispiranje.",
+      "causes": ["Ponestalo je soli ili sredstva za ispiranje."],
+      "userSteps": ["Dopunite so neposredno pre pokretanja programa.", "Dopunite sredstvo za ispiranje."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Pruge ili fleke na čaši i posuđu.",
+      "causes": ["Pogrešno podešena količina sredstva za ispiranje."],
+      "userSteps": ["Podesite doziranje sredstva za ispiranje."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje sistema filtera",
+      "frequency": "Proverite posle svakog pranja.",
+      "steps": [
+        "Izvadite donju korpu.",
+        "Okrenite i izvadite grubi filter, pa podignite fini filter.",
+        "Otpustite jezičke i razdvojite filtere.",
+        "Isperite ih pod mlazom vode i vratite."
+      ]
+    },
+    {
+      "task": "Čišćenje prskalica (elisa)",
+      "frequency": "Po potrebi.",
+      "steps": [
+        "Odvrnite gornje prskalice i skinite ih; donju povucite nagore.",
+        "Očistite rupice pod mlazom vode.",
+        "Vratite ih i proverite da se slobodno okreću."
+      ]
+    },
+    {
+      "task": "Čišćenje pumpe za otpadnu vodu",
+      "frequency": "Kad voda ne otiče ili se javi greška pumpe.",
+      "steps": [
+        "Isključite mašinu iz struje.",
+        "Izvadite korpe i filtere.",
+        "Sunđerom izvadite vodu koja je ostala.",
+        "Kašikom podignite poklopac pumpe, izvadite nečistoću oko propelera i vratite poklopac dok ne klikne."
+      ]
+    },
+    {
+      "task": "So za omekšavanje vode",
+      "frequency": "Kad se upali indikator.",
+      "steps": [
+        "Koristite samo so za mašine za sudove i sipajte je neposredno pre pokretanja programa.",
+        "Podesite tvrdoću vode na mašini prema podacima za vaše mesto."
+      ]
+    },
+    {
+      "task": "Program za održavanje (Machine Care)",
+      "frequency": "Otprilike na svaka 2 meseca ako mašina nema podsetnik.",
+      "steps": ["Pokrenite program sa praznom mašinom, uz sredstvo odobreno za mašine za sudove."]
+    }
+  ],
+  "safety": [
+    "Pre čišćenja pumpe ili vađenja filtera isključite mašinu iz struje.",
+    "Pri čišćenju pumpe pazite na oštre predmete i komadiće stakla.",
+    "Ne koristite deterdžente sa hlorom.",
+    "Jaka alkalna ili kisela sredstva ne kombinujte sa aluminijumskim delovima; tokom programa za održavanje u mašini ne sme biti aluminijumskih predmeta.",
+    "Ne čistite parom ni visokim pritiskom.",
+    "Vrata otvarajte oprezno tokom ili odmah posle programa: vrela para i vrelo posuđe."
+  ],
+  "notes": []
+}

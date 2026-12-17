@@ -36,4 +36,4 @@ const DEFAULT_MODEL = 'gemini-3.5-flash';
   ],
   exports: [AI_CONFIG, LANGUAGE_MODEL],
 })
-export class AiModule { }
+export class AiModule {}

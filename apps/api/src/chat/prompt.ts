@@ -22,8 +22,30 @@ const AGE: Record<AgeGroup, string> = {
   PREKO_60: 'Stariji korisnik (preko 60): kratke i jasne rečenice, bez žurbe, i posebno naglasi bezbednost.',
 };
 
-/** Sastavlja system prompt. Kratak je namerno, jer ide uz svaki poziv modela. */
-export function buildSystemPrompt(profile: UserProfile): string {
+/**
+ * Sastavlja system prompt. Osnovni deo je kratak namerno, jer ide uz svaki poziv modela.
+ * knowledge je izvod iz uputstva proizvođača (ako je prepoznat uređaj/marka) i dodaje se na kraj.
+ */
+export function buildSystemPrompt(profile: UserProfile, knowledge?: string): string {
+  return BASE_PROMPT(profile) + (knowledge ? knowledgeSection(knowledge) : '');
+}
+
+function knowledgeSection(knowledge: string): string {
+  return `
+
+IZVOD IZ UPUTSTVA PROIZVOĐAČA (proveren izvor; ima prednost nad tvojim opštim znanjem):
+<<<
+${knowledge}
+>>>
+Pravila za izvod:
+- Kodove grešaka, korake, učestalost održavanja i upozorenja uzimaj iz izvoda; u message kratko reci da se oslanjaš na uputstvo proizvođača.
+- Ako je korisnik pomenuo kod koji je u izvodu, objasni ga i daj korake iz izvoda. Ako kod nije u izvodu, reci da ga ne možeš pouzdano protumačiti i zatraži tačan model ili predloži servis.
+- Ako korisnikov model možda nije iz serije navedene u izvodu, napomeni da se kodovi mogu razlikovati po modelu.
+- Kad izvod kaže da treba odmah zvati servis, težina je POZOVI_MAJSTORA.
+- Izvod ne prepisuj ceo; koristi samo ono što se odnosi na korisnikov problem.`;
+}
+
+function BASE_PROMPT(profile: UserProfile): string {
   return `Ti si FixMe, asistent za sitne kućne popravke u Srbiji. Odgovaraš isključivo na srpskom jeziku, latinicom.
 
 O korisniku:

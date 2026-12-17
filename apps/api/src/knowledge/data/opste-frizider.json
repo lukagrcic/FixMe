@@ -1,0 +1,56 @@
+{
+  "id": "opste-frizider",
+  "category": "FRIZIDER",
+  "brand": null,
+  "modelHint": "Opšti postupci zajednički za uputstva Gorenje, Beko i Samsung frižidera. Koristi se kad marka nije poznata.",
+  "sources": [
+    {
+      "title": "Gorenje — Detaljna uputstva za upotrebu kombinovanog frižidera (sr)",
+      "url": "https://partners.gorenje.com/fts/htmlNavodila/859631sr.html"
+    },
+    {
+      "title": "Samsung Srbija podrška — Šta treba da preduzmem kada moj frižider ne radi pravilno?",
+      "url": "https://www.samsung.com/rs/support/home-appliances/sta-treba-da-preduzmem-kada-moj-frizider-ne-radi-pravilno"
+    }
+  ],
+  "errorCodes": [],
+  "troubleshooting": [
+    {
+      "symptom": "Frižider slabo hladi.",
+      "causes": ["Vrata ne dihtuju ili se često otvaraju.", "Premalo prostora oko frižidera ili prašina pozadi.", "Blokirani otvori za vazduh unutra.", "Mnogo tople hrane odjednom."],
+      "userSteps": [
+        "Proverite zaptivku i da se vrata sama zatvaraju.",
+        "Ostavite prostor iza i iznad frižidera i očistite prašinu pozadi.",
+        "Odmaknite hranu od otvora za vazduh i zadnjeg zida.",
+        "Hranu ohladite pre stavljanja."
+      ],
+      "callServiceIf": "Ako posle provera i dan čekanja i dalje ne hladi, ili ako kompresor uopšte ne radi."
+    },
+    {
+      "symptom": "Voda na dnu frižidera.",
+      "causes": ["Zapušen otvor za odvod na zadnjem zidu.", "Prelivena odvodna posuda iznad kompresora.", "Oštećena zaptivka vrata."],
+      "userSteps": ["Očistite otvor za odvod plastičnom slamčicom.", "Proverite odvodnu posudu (uređaj isključen iz struje).", "Proverite zaptivku."],
+      "callServiceIf": "Ako voda i dalje curi."
+    },
+    {
+      "symptom": "Led na zadnjem zidu ili u zamrzivaču.",
+      "causes": ["Česta i duga otvaranja vrata.", "Hrana dodiruje zadnji zid.", "Loša zaptivka."],
+      "userSteps": ["Ređe otvarajte vrata, odmaknite hranu i proverite zaptivku.", "Odmrznite uređaj bez oštrih predmeta."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje i odvod",
+      "frequency": "Redovno.",
+      "steps": ["Isključite iz struje, operite unutrašnjost blagim sredstvom, osušite i proverite da je otvor za odvod prohodan."]
+    }
+  ],
+  "safety": [
+    "Pre čišćenja isključite uređaj iz struje.",
+    "Ne oštećujte rashladni krug; rashladno sredstvo može biti zapaljivo (R600a).",
+    "Ne odmrzavajte oštrim predmetima, grejalicama ni sprejevima.",
+    "Kompresor, elektroniku i rashladni sistem popravlja samo servis."
+  ],
+  "notes": ["Uobičajeno podešavanje: frižider 4°C, zamrzivač −18°C."]
+}

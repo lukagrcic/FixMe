@@ -1,0 +1,228 @@
+{
+  "id": "bosch-ves-masina",
+  "category": "VES_MASINA",
+  "brand": "Bosch",
+  "modelHint": "Bosch mašine za veš novije generacije sa kodovima oblika E:xx-xx (izvor: WGE02400SN). Starije Bosch mašine mogu imati drugačije kodove; tačan kod proverite u uputstvu svog modela.",
+  "sources": [
+    {
+      "title": "Bosch WGE02400SN — User manual and installation instructions",
+      "url": "https://media3.bosch-home.com/Documents/9001928223_C.pdf"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["E:36-10", "E:30-80", "E:18", "E18"],
+      "meaning": "Mašina ne može da izbaci vodu.",
+      "userSteps": [
+        "Proverite da odvodno crevo nije previsoko, presavijeno, prignječeno ili produženo preko dozvoljenog.",
+        "Očistite odvodnu cev i odvodno crevo ako su zapušeni.",
+        "Očistite pumpu za odvod i proverite da je poklopac pumpe dobro postavljen.",
+        "Sledeći put stavite manje deterdženta za istu količinu veša."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:36-25", "E:36-26"],
+      "meaning": "Pumpa za odvod je blokirana.",
+      "userSteps": ["Očistite pumpu za odvod (vidi održavanje)."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:60-2B", "E:32", "H:32"],
+      "meaning": "Centrifuga je prekinuta jer je veš neravnomerno raspoređen.",
+      "userSteps": ["Ručno rasporedite veš u bubnju i ponovo pokrenite centrifugu."],
+      "callService": "NE"
+    },
+    {
+      "codes": ["E:30-10"],
+      "meaning": "Problem sa dotokom vode.",
+      "userSteps": [
+        "Otvorite slavinu.",
+        "Proverite da dovodno crevo nije presavijeno ili prignječeno.",
+        "Očistite filtere na dovodu vode.",
+        "Proverite pritisak vode na slavini.",
+        "Ako je u pitanju senzor nivoa, mašina prvo izbaci vodu: sačekajte oko 5 minuta, ponovo pokrenite i po potrebi ponovo izbacite vodu."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E:30-20"],
+      "meaning": "Kritična greška u radu.",
+      "userSteps": [
+        "Zatvorite slavinu; mašina izbacuje vodu.",
+        "Sačekajte oko 5 minuta, ponovo pokrenite i po potrebi ponovo izbacite vodu.",
+        "Proverite da niste stavili previše deterdženta i ne dodajte vodu tokom rada."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Bilo koji drugi kod greške na displeju.",
+      "causes": ["Tehnička greška."],
+      "userSteps": [
+        "Ponovo pokrenite program.",
+        "Ako se kod ponovi, isključite mašinu iz struje (ili isključite osigurač) na najmanje 30 sekundi, pa je ponovo uključite."
+      ],
+      "callServiceIf": "Ako se kod i dalje javlja; servisu javite tačan kod, a po mogućnosti pošaljite i fotografiju ili snimak."
+    },
+    {
+      "symptom": "Displej se ugasi ili trepće.",
+      "causes": ["Uključen je režim štednje energije."],
+      "userSteps": ["Pritisnite bilo koji taster da probudite mašinu."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Program se ne pokreće.",
+      "causes": ["Uključena je zaštita od dece."],
+      "userSteps": ["Isključite zaštitu od dece."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Ikonica vrata trepće.",
+      "causes": ["Vrata nisu zatvorena."],
+      "userSteps": ["Uklonite veš zaglavljen u vratima i dobro ih zatvorite."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Program je pauziran ili prekinut, a vrata ne mogu da se otvore.",
+      "causes": ["Temperatura u bubnju je previsoka.", "Nivo vode je previsok."],
+      "userSteps": [
+        "Pokrenite ispiranje ili sačekajte da se mašina ohladi.",
+        "Pokrenite centrifugu ili program za izbacivanje vode."
+      ],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Vrata ne mogu da se otvore posle nestanka struje.",
+      "causes": ["Brava vrata je ostala zaključana."],
+      "userSteps": ["Upotrebite ručno (hitno) otključavanje vrata (vidi održavanje)."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Normalne pojave koje nisu kvar.",
+      "causes": [
+        "Bubanj se trza na početku: test motora.",
+        "Bubanj se okreće a voda ne ulazi: do 2 minuta traje prepoznavanje količine veša.",
+        "Vode se ne vidi u bubnju: nivo je ispod vidljivog dela.",
+        "Centrifuga se pokreće više puta ili ne dostiže pune obrtaje: mašina ispravlja neravnotežu.",
+        "Trajanje programa se menja: elektronska optimizacija ili dodatno ispiranje zbog pene.",
+        "Šuštanje, šištanje ili usisavanje: normalan protok vode."
+      ],
+      "userSteps": ["Ništa ne treba raditi."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Mašina vibrira, pomera se ili je glasna tokom centrifuge.",
+      "causes": ["Mašina nije poravnata.", "Transportni vijci nisu uklonjeni."],
+      "userSteps": ["Poravnajte mašinu i učvrstite nožice.", "Proverite da su transportni vijci uklonjeni."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Lupanje ili zveckanje iz pumpe za odvod.",
+      "causes": ["Strani predmet u pumpi."],
+      "userSteps": ["Očistite pumpu za odvod."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Voda curi.",
+      "causes": [
+        "Dovodno ili odvodno crevo nije dobro spojeno ili je oštećeno.",
+        "Prljava vrata i guma vrata (curenje ispod vrata).",
+        "Previše sredstva u fioci (kapanje iz gume)."
+      ],
+      "userSteps": [
+        "Proverite spoj creva; oštećeno crevo zamenite.",
+        "Očistite vrata i gumu.",
+        "Dozirajte deterdžent i omekšivač prema oznakama u fioci."
+      ],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Previše pene.",
+      "causes": ["Previše deterdženta."],
+      "userSteps": [
+        "Sledeći put stavite manje deterdženta.",
+        "Po potrebi pomešajte kašiku omekšivača sa pola litra vode i sipajte u pregradu II (ne za jakne, sportsku odeću i perje)."
+      ],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Veš je previše mokar posle centrifuge.",
+      "causes": ["Izabran je nizak broj obrtaja ili je mašina smanjila obrtaje zbog neravnoteže."],
+      "userSteps": ["Rasporedite veš i pokrenite centrifugu sa većim brojem obrtaja."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Ostaci deterdženta na vešu ili voda u fioci.",
+      "causes": ["Uložak fioke je zapušen."],
+      "userSteps": ["Pokrenite ispiranje.", "Očistite fioku za deterdžent."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Neprijatan miris iz mašine.",
+      "causes": ["Vlaga i ostaci u bubnju."],
+      "userSteps": ["Očistite bubanj.", "Između pranja ostavite vrata i fioku otvorene da se voda osuši."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Pražnjenje i čišćenje pumpe za odvod",
+      "frequency": "Najmanje jednom godišnje i kad se javi greška odvoda ili zveckanje.",
+      "steps": [
+        "Zatvorite slavinu, isključite mašinu i izvucite utikač.",
+        "Otvorite i skinite poklopac za održavanje.",
+        "Ispod otvora stavite posudu, izvucite crevo za pražnjenje iz držača i skinite čep. Pazite, voda može biti vrela.",
+        "Kad voda iscuri, čvrsto vratite čep i crevo u držač.",
+        "Pažljivo odvrnite poklopac pumpe (voda može još da iscuri) i izvadite filter; krupnu prljavštinu prvo olabavite.",
+        "Očistite unutrašnjost, navoj poklopca i kućište pumpe.",
+        "Zavrnite poklopac do kraja tako da drška bude uspravna, pa vratite poklopac za održavanje."
+      ]
+    },
+    {
+      "task": "Ručno (hitno) otključavanje vrata",
+      "frequency": null,
+      "steps": [
+        "Prvo ispraznite pumpu za odvod.",
+        "Ne otvarajte vrata ako se kroz staklo vidi voda.",
+        "Alatom povucite polugu za hitno otključavanje naniže i pustite je; brava se otključava.",
+        "Vratite i zatvorite poklopac za održavanje."
+      ]
+    },
+    {
+      "task": "Čišćenje bubnja",
+      "frequency": "Posle 20 pranja na 40°C ili nižoj temperaturi, posle dužeg nekorišćenja i najmanje jednom godišnje.",
+      "steps": [
+        "Pokrenite program Pamuk 90°C sa praznim bubnjem, uz kiseonični izbeljivač u prahu ili sredstvo za čišćenje mašine.",
+        "Posle toga ostavite vrata i fioku otvorene da se osuše."
+      ]
+    },
+    {
+      "task": "Čišćenje fioke za deterdžent",
+      "frequency": "Po potrebi.",
+      "steps": [
+        "Izvucite fioku, pritisnite uložak i izvadite fioku do kraja.",
+        "Izvucite uložak, operite oba dela vodom i četkom i osušite.",
+        "Vratite uložak, očistite otvor fioke i vratite fioku."
+      ]
+    },
+    {
+      "task": "Guma vrata",
+      "frequency": "Po potrebi.",
+      "steps": ["Otvorite vrata, uklonite predmete i dlačice iz gume, obrišite je vlažnom krpom i osušite."]
+    }
+  ],
+  "safety": [
+    "Pre čišćenja i rada na pumpi isključite mašinu iz struje: opasnost od strujnog udara.",
+    "Ne čistite parom, visokim pritiskom, crevom ni sprejom.",
+    "Ne koristite sredstva na bazi rastvarača: pare mogu biti otrovne.",
+    "Sačekajte da se vrela voda ohladi pre dodirivanja: opasnost od opekotina.",
+    "Ne otvarajte vrata ako se kroz staklo vidi voda.",
+    "Ne posežite u bubanj dok se potpuno ne zaustavi.",
+    "Nestručne popravke su opasne: popravke rade samo obučeni serviseri sa originalnim delovima."
+  ],
+  "notes": [
+    "Kad zovete servis, javite tačan kod sa displeja; pomaže i fotografija ili snimak."
+  ]
+}

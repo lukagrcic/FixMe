@@ -1,0 +1,197 @@
+{
+  "id": "lg-ves-masina",
+  "category": "VES_MASINA",
+  "brand": "LG",
+  "modelHint": "LG mašine za veš sa prednjim punjenjem. Isti kvar se kod različitih generacija prikazuje različitim kodom (npr. OE, E03 ili E21), zato su navedeni svi oblici.",
+  "sources": [
+    {
+      "title": "LG Srbija podrška — Kodovi grešaka na ekranu LG mašine za pranje veša",
+      "url": "https://www.lg.com/rs/podrska/proizvod-pomoc/CT20204041-20155069435460"
+    }
+  ],
+  "errorCodes": [
+    {
+      "codes": ["OE", "E03", "E21"],
+      "meaning": "Mašina ne može da izbaci vodu; najčešće savijeno odvodno crevo ili zapušen filter pumpe.",
+      "userSteps": [
+        "Proverite odvodno crevo iza mašine: da nije presavijeno ili zapušeno, i uklonite stege ako ih ima.",
+        "Testirajte pumpu: uključite mašinu, postavite centrifugu na visoko i pritisnite Start/Pauza; u prvih 15 sekundi treba da se čuje zujanje.",
+        "Ako se zujanje čuje, očistite filter pumpe, proverite da crevo za pražnjenje nije ostalo unutra i dobro vratite čep.",
+        "Pokrenite program čišćenja bubnja (Tub Clean) i smanjite deterdžent ako je bilo puno pene."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["IE", "E02", "E10"],
+      "meaning": "Bubanj se ne napuni do potrebnog nivoa u zadatom vremenu (nema dotoka vode).",
+      "userSteps": [
+        "Proverite da je dovodno crevo spojeno na slavinu i da je slavina potpuno otvorena.",
+        "Ispravite presavijeno ili prignječeno crevo.",
+        "Ako je crevo zamrznuto: oko slavine na 5 minuta obmotajte peškir natopljen toplom vodom, a crevo odmrznite u vodi ispod 50°C.",
+        "Očistite filter na dovodu: zatvorite slavinu, odvojite crevo, izvadite i očistite filter, vratite ga pa spojite crevo."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["UE"],
+      "meaning": "Neravnomerno raspoređen veš; bubanj ne može da centrifugira.",
+      "userSteps": [
+        "Pauzirajte mašinu, rasporedite veš ravnomerno i ponovo pokrenite.",
+        "Bubanj punite oko dve trećine.",
+        "Jastuke i jastučiće sa punjenjem ne perite u mašini; perite samo navlaku.",
+        "Jorgane perite na programu za jorgane, a jakne sa punjenjem na programu za sportsku odeću, oba sa srednjom centrifugom.",
+        "Mrežaste kese punite do dve trećine i perite dve-tri zajedno.",
+        "Libelom proverite da mašina stoji ravno i podesite nožice; sve nožice moraju čvrsto da stoje na podu."
+      ],
+      "callService": "NE"
+    },
+    {
+      "codes": ["LE"],
+      "meaning": "Motor je blokiran, najčešće zbog preopterećenja ili stranog predmeta u bubnju.",
+      "userSteps": [
+        "Isključite mašinu iz struje na 5 minuta, pa probajte ponovo.",
+        "Smanjite količinu veša; za krupne stvari koristite program za posteljinu.",
+        "Isključite struju, izbacite vodu i kleštima ili pincetom izvadite novčić ili drugi predmet."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["dE", "dE1", "E01"],
+      "meaning": "Vrata nisu pravilno zatvorena; najčešće je veš zaglavljen između vrata i gume.",
+      "userSteps": [
+        "Otvorite i ponovo zatvorite vrata.",
+        "Resetujte mašinu: isključite je iz struje na 5 sekundi dok držite Start/Pauza, pa probajte ponovo."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["dE2", "E30"],
+      "meaning": "Vrata su zatvorena, ali se nisu zaključala (preopterećenje, nešto zaglavljeno ili oštećena brava).",
+      "userSteps": [
+        "Proverite prostor oko vrata i uklonite ono što smeta.",
+        "Otvorite i zatvorite vrata, pa resetujte mašinu kao kod dE."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["CE"],
+      "meaning": "Prevelika struja u kolu motora (kratak spoj, labav kontakt ili udar napona).",
+      "userSteps": [
+        "Isključite mašinu na 10 sekundi, uključite je i probajte program.",
+        "Ako se kod vrati, zatvorite slavinu i isključite mašinu."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["FE", "E04", "E12"],
+      "meaning": "Previše vode u bubnju (prepunjavanje), moguće kroz fioku za deterdžent.",
+      "userSteps": [
+        "Proverite da li voda teče kroz fioku za deterdžent.",
+        "Isključite mašinu, sačekajte 60 sekundi i uključite je.",
+        "Pokrenite program Quick 30; ako ne počne izbacivanjem vode, zaustavite ga i isključite mašinu."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["PE", "E33"],
+      "meaning": "Neispravan senzor nivoa vode.",
+      "userSteps": ["Isključite mašinu na 10 sekundi, uključite je i ponovo pokrenite program."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["PF"],
+      "meaning": "Nestanak struje tokom programa.",
+      "userSteps": [
+        "Isključite mašinu ili njen prekidač.",
+        "Dok je bez struje, držite Start/Pauza 5 sekundi.",
+        "Vratite struju i probajte program."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["AE"],
+      "meaning": "Detektovano curenje unutar mašine; zaštita gasi mašinu da ne poplavi pod.",
+      "userSteps": [
+        "Proverite da dovodno crevo nije labavo spojeno ili isečeno.",
+        "Isključite mašinu, sačekajte 60 sekundi i ponovo je uključite."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["FF", "U51"],
+      "meaning": "Temperatura u mašini je pala ispod 1°C (zamrznuta voda); mašina ne radi dok se ne zagreje iznad 4°C.",
+      "userSteps": [
+        "Bubanj i odvodno crevo odmrznite vodom od 50–60°C; nikad ne sipajte ključalu vodu.",
+        "Zatvorite vrata, sačekajte 1–2 sata da se pumpa odmrzne, pa otvorite poklopac filtera i izbacite vodu.",
+        "Pokrenite ispiranje da proverite rad.",
+        "Dovodna creva: zatvorite slavine, odvojite creva, oko slavina stavite krpu natopljenu toplom vodom na 5 minuta, a creva odmrznite u vodi ispod 50°C."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["tCL"],
+      "meaning": "Podsetnik za čišćenje bubnja (nije kvar).",
+      "userSteps": [
+        "Ispraznite bubanj i stavite sredstvo za čišćenje bubnja u prahu.",
+        "Izaberite program Tub Clean i pokrenite ga.",
+        "Mesečno čišćenje sprečava da se podsetnik vraća."
+      ],
+      "callService": "NE"
+    },
+    {
+      "codes": ["PS", "P5"],
+      "meaning": "Problem sa napajanjem; mašina ne može da nastavi program.",
+      "userSteps": [
+        "Ne koristite produžni kabl; uključite mašinu direktno u zidnu utičnicu.",
+        "Isključite mašinu, sačekajte 60 sekundi i ponovo je uključite."
+      ],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["OPn"],
+      "meaning": "Fioka dozatora nije do kraja ubačena ili je otvorena tokom rada.",
+      "userSteps": ["Ubacite fioku do kraja."],
+      "callService": "AKO_SE_PONAVLJA"
+    },
+    {
+      "codes": ["E80", "nE", "nF", "nC", "Ed5"],
+      "meaning": "Greška u komunikaciji između elektronskih ploča ili sa Wi-Fi/NFC modulom.",
+      "userSteps": ["Isključite mašinu, sačekajte 60 sekundi i ponovo je uključite."],
+      "callService": "AKO_SE_PONAVLJA"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Previše pene; ciklus traje oko 2 sata duže ili se mašina zaustavi tokom centrifuge.",
+      "causes": ["Previše deterdženta ili pogrešan način doziranja."],
+      "userSteps": [
+        "Ne prelazite preporučenu količinu deterdženta i koristite deterdžent za mašine sa niskom penom (HE).",
+        "Tečni deterdžent ne sipajte preko oznake Max.",
+        "Kod praškastog deterdženta izvadite čašicu za tečni deterdžent.",
+        "Kapsulu stavljajte direktno u bubanj pre veša, najviše jednu po pranju, nikad u fioku."
+      ],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje bubnja (Tub Clean)",
+      "frequency": "Jednom mesečno.",
+      "steps": ["Prazan bubanj, sredstvo za čišćenje bubnja u prahu, program Tub Clean."]
+    },
+    {
+      "task": "Zaštita od mraza",
+      "frequency": "Zimi, ako je mašina u negrejanoj prostoriji.",
+      "steps": ["Ispraznite vodu iz odvodnog i dovodnih creva; odvodno crevo neka bude okrenuto nadole i bez pregiba."]
+    }
+  ],
+  "safety": [
+    "Nikad ne sipajte ključalu vodu u bubanj; za odmrzavanje koristite toplu vodu ispod 50°C.",
+    "Pre vađenja predmeta iz bubnja isključite struju i izbacite vodu.",
+    "Pre čišćenja filtera na dovodu zatvorite slavinu i odvojite crevo.",
+    "Pre bilo kakvog rada na mašini isključite je iz struje.",
+    "U mašini ne perite vodootpornu odeću, električna ćebad, gumene i kupatilske prostirke.",
+    "Ako se kod ponavlja i posle navedenih koraka, isključite mašinu, zatvorite slavinu i pozovite LG servis."
+  ],
+  "notes": []
+}

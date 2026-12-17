@@ -1,0 +1,73 @@
+{
+  "id": "opste-sudomasina",
+  "category": "SUDOMASINA",
+  "brand": null,
+  "modelHint": "Opšti postupci zajednički za uputstva Bosch, Gorenje i Beko mašina za pranje sudova. Koristi se kad marka nije poznata.",
+  "sources": [
+    {
+      "title": "Beko DVN05321W — Uputstvo za upotrebu (sr-RS)",
+      "url": "https://www.beko.com/content/dam/serbia-rs-aem/serbia-rs-aemProductCatalog/product-documents/7673752877-DVN05321W/sr-RS-7673752877-202208171044847-User-Manual---File-Longsr-RS.pdf"
+    },
+    {
+      "title": "Gorenje GV661C60 — Uputstva za rad (sr)",
+      "url": "https://www.kuecheco.at/PIM/E-Geraete/gorenje/geschirrspueler/737576/pdfs/737576-10-user_manual-Serbisch.pdf"
+    },
+    {
+      "title": "Bosch SRI4HKS53E — Uputstvo za upotrebu (sr)",
+      "url": "https://media3.bsh-group.com/Documents/9001671417_C.pdf"
+    }
+  ],
+  "errorCodes": [],
+  "troubleshooting": [
+    {
+      "symptom": "Voda ostaje u mašini.",
+      "causes": ["Zapušeni filteri.", "Presavijeno ili zapušeno odvodno crevo.", "Nečistoća u pumpi za odvod."],
+      "userSteps": ["Očistite filtere.", "Proverite odvodno crevo i priključak na sifonu.", "Sunđerom izvadite vodu i očistite pumpu (mašina isključena iz struje)."],
+      "callServiceIf": "Ako voda i dalje ostaje."
+    },
+    {
+      "symptom": "Posuđe nije čisto.",
+      "causes": ["Pretrpane korpe ili posuđe blokira prskalice.", "Zapušene rupice prskalica ili filteri.", "Preslab program ili premalo deterdženta."],
+      "userSteps": ["Preuredite posuđe i rukom proverite da se prskalice slobodno okreću.", "Očistite prskalice i filtere.", "Izaberite jači program i dozirajte deterdžent prema prljavštini."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Bele fleke i mutne čaše.",
+      "causes": ["Nema soli ili je tvrdoća vode loše podešena.", "Premalo sredstva za ispiranje."],
+      "userSteps": ["Dosipajte so i podesite tvrdoću vode.", "Dosipajte i povećajte sredstvo za ispiranje."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Posuđe nije suvo.",
+      "causes": ["Premalo sredstva za ispiranje.", "Posuđe izvađeno odmah posle programa.", "Prekratak program."],
+      "userSteps": ["Dosipajte sredstvo za ispiranje.", "Sačekajte nekoliko minuta sa odškrinutim vratima pre pražnjenja.", "Koristite duži program."],
+      "callServiceIf": null
+    },
+    {
+      "symptom": "Neprijatan miris.",
+      "causes": ["Prljavi filteri.", "Dugo korišćenje programa niske temperature."],
+      "userSteps": ["Očistite filtere.", "Jednom mesečno pokrenite program visoke temperature ili program za čišćenje mašine."],
+      "callServiceIf": null
+    }
+  ],
+  "maintenance": [
+    {
+      "task": "Čišćenje filtera",
+      "frequency": "Jednom nedeljno ili po potrebi.",
+      "steps": ["Izvadite donju korpu, okrenite i izvadite filtere, isperite ih pod mlazom vode i vratite dok ne kliknu."]
+    },
+    {
+      "task": "Čišćenje prskalica",
+      "frequency": "Jednom nedeljno ili kad posuđe nije čisto.",
+      "steps": ["Skinite prskalice, očistite rupice iglom i pod mlazom vode, vratite ih i proverite da se slobodno okreću."]
+    }
+  ],
+  "safety": [
+    "Pre čišćenja isključite mašinu iz struje i zatvorite slavinu.",
+    "Pri čišćenju pumpe pazite na komadiće stakla.",
+    "Nikad ne sipajte deterdžent u posudu za so.",
+    "Koristite samo deterdžent za mašine, ne tečnost za ručno pranje.",
+    "Ako mašina pokazuje grešku curenja ili prelivanja, zatvorite slavinu i pozovite servis."
+  ],
+  "notes": []
+}
