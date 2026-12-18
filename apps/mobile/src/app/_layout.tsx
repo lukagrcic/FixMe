@@ -8,6 +8,7 @@ import { AuthScreen } from '@/components/auth-screen';
 import { OnboardingScreen } from '@/components/onboarding-screen';
 import { ThemedView } from '@/components/themed-view';
 import { AuthProvider, useAuth } from '@/lib/auth-context';
+import { KeyboardRoot } from '@/lib/keyboard';
 import { ProfileProvider, useProfile } from '@/lib/profile-context';
 
 SplashScreen.preventAutoHideAsync();
@@ -35,13 +36,15 @@ function Gate() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AuthProvider>
-        <ProfileProvider>
-          <AnimatedSplashOverlay />
-          <Gate />
-        </ProfileProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <KeyboardRoot>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <AuthProvider>
+          <ProfileProvider>
+            <AnimatedSplashOverlay />
+            <Gate />
+          </ProfileProvider>
+        </AuthProvider>
+      </ThemeProvider>
+    </KeyboardRoot>
   );
 }

@@ -11,7 +11,8 @@ export const SUCCESS = '#1E9E5A';
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'danger' | 'success';
+  /** danger = crveni obrub, destructive = puno crveno dugme (potvrda odjave ili brisanja). */
+  variant?: 'primary' | 'secondary' | 'danger' | 'destructive' | 'success';
   busy?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -19,8 +20,9 @@ interface ButtonProps {
 
 /** Veliko dugme (48 px visine, lako za pritisak i starijim korisnicima). */
 export function Button({ title, onPress, variant = 'primary', busy, disabled, style }: ButtonProps) {
-  const filled = variant === 'primary' || variant === 'success';
-  const color = variant === 'danger' ? DANGER : variant === 'success' ? SUCCESS : PRIMARY;
+  const filled = variant === 'primary' || variant === 'success' || variant === 'destructive';
+  const color =
+    variant === 'danger' || variant === 'destructive' ? DANGER : variant === 'success' ? SUCCESS : PRIMARY;
   return (
     <Pressable
       onPress={onPress}

@@ -1,4 +1,4 @@
-import { formatSerbianDate, todayIso, warrantyStatus, type UserDevice } from '@fixme/shared';
+import { formatSerbianDate, monthsText, nextWarrantyStep, todayIso, warrantyStatus, type UserDevice } from '@fixme/shared';
 import { StyleSheet, View } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
@@ -12,7 +12,9 @@ const COLORS = {
   NEPOZNATO: '#8A8F98',
 } as const;
 
-function label(device: Pick<UserDevice, 'purchaseDate' | 'warrantyMonths'>): string {
+type WarrantyDevice = Pick<UserDevice, 'purchaseDate' | 'warrantyMonths' | 'warrantyExtension'>;
+
+function label(device: WarrantyDevice): string {
   const status = warrantyStatus(device, todayIso());
   switch (status.kind) {
     case 'VAZI':
@@ -29,7 +31,7 @@ function label(device: Pick<UserDevice, 'purchaseDate' | 'warrantyMonths'>): str
 }
 
 /** Obojena oznaka stanja garancije (zelena, narandžasta, siva). */
-export function WarrantyBadge({ device }: { device: Pick<UserDevice, 'purchaseDate' | 'warrantyMonths'> }) {
+export function WarrantyBadge({ device }: { device: WarrantyDevice }) {
   const kind = warrantyStatus(device, todayIso()).kind;
   const color = COLORS[kind];
   return (
@@ -39,6 +41,36 @@ export function WarrantyBadge({ device }: { device: Pick<UserDevice, 'purchaseDa
         {label(device)}
       </ThemedText>
     </View>
+  );
+}
+
+function dayWord(n: number): string {
+  return n === 1 ? 'dan' : 'dana';
+}
+
+/** Tekst za sledeći korak produžene garancije, npr. "Registrujte do 31.12.2026. (+3 godine)". */
+export function warrantyStepText(device: WarrantyDevice): string | null {
+  const step = nextWarrantyStep(device, todayIso());
+  if (!step) return null;
+  const action = step.kind === 'REGISTRACIJA' ? 'Registrujte uređaj' : 'Odradite servis';
+  if (step.missed) {
+    return step.kind === 'REGISTRACIJA'
+      ? `Rok za registraciju je prošao ${formatSerbianDate(step.deadline)}.`
+      : `Rok za servis je prošao ${formatSerbianDate(step.deadline)}.`;
+  }
+  const when = step.daysLeft === 0 ? 'danas' : `za ${step.daysLeft} ${dayWord(step.daysLeft)}`;
+  return `${action} do ${formatSerbianDate(step.deadline)} (${when}) i dobijate još ${monthsText(step.addsMonths)}.`;
+}
+
+/** Narandžasta napomena ispod oznake kad treba nešto uraditi za produženu garanciju. */
+export function WarrantyStepNote({ device }: { device: WarrantyDevice }) {
+  const step = nextWarrantyStep(device, todayIso());
+  const text = warrantyStepText(device);
+  if (!step || !text) return null;
+  return (
+    <ThemedText type="small" style={{ color: step.missed ? COLORS.ISTEKLA : COLORS.ISTICE_USKORO }}>
+      {step.missed ? text : `⚠ ${text}`}
+    </ThemedText>
   );
 }
 

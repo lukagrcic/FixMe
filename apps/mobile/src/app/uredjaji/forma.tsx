@@ -1,13 +1,14 @@
 import { DeviceCategorySchema, type DeviceInput, type UserDevice } from '@fixme/shared';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet } from 'react-native';
+import { ActivityIndicator, StyleSheet } from 'react-native';
 
 import { DeviceForm, type ReceiptChange } from '@/components/device-form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { createDevice, getDevice, setReceiptPath, updateDevice } from '@/lib/devices';
+import { KeyboardScroll } from '@/lib/keyboard';
 import { createTasksForDevice } from '@/lib/maintenance';
 import { removePhotos, uploadReceipt } from '@/lib/storage';
 
@@ -82,7 +83,7 @@ export default function DeviceFormScreen() {
   return (
     <ThemedView style={styles.container}>
       <Stack.Screen options={{ title: id ? 'Izmena uređaja' : 'Novi uređaj' }} />
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <KeyboardScroll contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {prefill && (
           <ThemedView type="backgroundElement" style={styles.banner}>
             <ThemedText type="smallBold">Podaci sa nalepnice su upisani</ThemedText>
@@ -102,7 +103,7 @@ export default function DeviceFormScreen() {
             onSubmit={save}
           />
         )}
-      </ScrollView>
+      </KeyboardScroll>
     </ThemedView>
   );
 }

@@ -1,27 +1,22 @@
-import { DEVICE_CATEGORY_LABELS, deviceTitle, type UserDevice } from '@fixme/shared';
+import { DEVICE_CATEGORY_LABELS, deviceTitle, dueStatus, todayIso, type UserDevice } from '@fixme/shared';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
-import { MaintenanceRow, MaintenanceSheet } from '@/components/maintenance-ui';
+import { CATEGORY_STYLE, DeviceIcon } from '@/components/device-icon';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WarrantyBadge } from '@/components/warranty-badge';
+import { WarrantyBadge, WarrantyStepNote } from '@/components/warranty-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { listDevices } from '@/lib/devices';
 import { listMaintenance, type MaintenanceItem } from '@/lib/maintenance';
 
-/** Koliko održavanja se vidi pre "Prikaži sva". */
-const MAINTENANCE_PREVIEW = 4;
-
-/** Održavanja (najbliži rok gore) i lista uređaja. Osvežava se svaki put kad se tab otvori. */
+/** Lista uređaja. Održavanja su u posebnom tabu; ovde samo podsetnik ako nešto kasni ili je danas. */
 export default function DevicesScreen() {
   const [devices, setDevices] = useState<UserDevice[] | null>(null);
   const [tasks, setTasks] = useState<MaintenanceItem[]>([]);
-  const [showAllTasks, setShowAllTasks] = useState(false);
-  const [openTask, setOpenTask] = useState<MaintenanceItem | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,7 +43,8 @@ export default function DevicesScreen() {
     setRefreshing(false);
   }
 
-  const visibleTasks = showAllTasks ? tasks : tasks.slice(0, MAINTENANCE_PREVIEW);
+  const today = todayIso();
+  const urgent = tasks.filter((t) => ['KASNI', 'DANAS'].includes(dueStatus(t.nextDue, today).kind)).length;
   const addDevice = () => router.push('/uredjaji/dodaj');
 
   return (
@@ -66,27 +62,30 @@ export default function DevicesScreen() {
 
           {devices === null && !error && <ActivityIndicator style={styles.loading} />}
 
-          {tasks.length > 0 && (
-            <View style={styles.section}>
-              <ThemedText type="smallBold">Sledeće održavanje</ThemedText>
-              {visibleTasks.map((task) => (
-                <MaintenanceRow key={task.id} task={task} onPress={() => setOpenTask(task)} />
-              ))}
-              {tasks.length > MAINTENANCE_PREVIEW && (
-                <Pressable onPress={() => setShowAllTasks(!showAllTasks)}>
-                  <ThemedText type="linkPrimary">
-                    {showAllTasks ? 'Prikaži manje' : `Prikaži sva (${tasks.length})`}
+          {urgent > 0 && (
+            <Pressable onPress={() => router.navigate('/odrzavanje')} style={({ pressed }) => pressed && styles.dimmed}>
+              <ThemedView type="backgroundElement" style={styles.banner}>
+                <View style={styles.bannerBar} />
+                <View style={styles.flex}>
+                  <ThemedText type="smallBold">
+                    {urgent === 1 ? '1 održavanje čeka' : `${urgent} održavanja čekaju`}
                   </ThemedText>
-                </Pressable>
-              )}
-            </View>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Rok je danas ili je prošao. Pogledajte u tabu „Održavanje“.
+                  </ThemedText>
+                </View>
+                <ThemedText type="smallBold" themeColor="textSecondary">
+                  ›
+                </ThemedText>
+              </ThemedView>
+            </Pressable>
           )}
 
           {devices?.length === 0 && (
             <View style={styles.section}>
               <ThemedText themeColor="textSecondary">
-                Dodajte uređaje koje imate kod kuće. FixMe će tada znati marku i model kad prijavite kvar, čuvati
-                račun kao dokaz za garanciju i podsećati vas na održavanje i istek garancije.
+                Dodajte uređaje koje imate kod kuće. FixMe će tada znati marku i model kad prijavite kvar, čuvati račun
+                kao dokaz za garanciju i podsećati vas na održavanje i istek garancije.
               </ThemedText>
               <Button title="+ Dodaj prvi uređaj" onPress={addDevice} />
             </View>
@@ -103,16 +102,21 @@ export default function DevicesScreen() {
                   onPress={() => router.push({ pathname: '/uredjaji/[id]', params: { id: item.id } })}
                   style={({ pressed }) => pressed && styles.dimmed}>
                   <ThemedView type="backgroundElement" style={styles.card}>
-                    <ThemedText>{deviceTitle(item)}</ThemedText>
-                    <ThemedText type="small" themeColor="textSecondary">
-                      {[
-                        DEVICE_CATEGORY_LABELS[item.category],
-                        item.nickname && [item.brand, item.model].filter(Boolean).join(' '),
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </ThemedText>
-                    <WarrantyBadge device={item} />
+                    <View style={[styles.cardBar, { backgroundColor: CATEGORY_STYLE[item.category].color }]} />
+                    <DeviceIcon category={item.category} size={44} />
+                    <View style={styles.cardText}>
+                      <ThemedText type="smallBold">{deviceTitle(item)}</ThemedText>
+                      <ThemedText type="small" themeColor="textSecondary">
+                        {[
+                          DEVICE_CATEGORY_LABELS[item.category],
+                          item.nickname && [item.brand, item.model].filter(Boolean).join(' '),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </ThemedText>
+                      <WarrantyBadge device={item} />
+                      <WarrantyStepNote device={item} />
+                    </View>
                   </ThemedView>
                 </Pressable>
               ))}
@@ -121,8 +125,6 @@ export default function DevicesScreen() {
           )}
         </ScrollView>
       </SafeAreaView>
-
-      <MaintenanceSheet task={openTask} onClose={() => setOpenTask(null)} onChanged={load} />
     </ThemedView>
   );
 }
@@ -134,7 +136,26 @@ const styles = StyleSheet.create({
   section: { gap: Spacing.two },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between' },
   loading: { marginTop: Spacing.five },
-  card: { padding: Spacing.three, borderRadius: Spacing.three, gap: Spacing.two },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+    paddingVertical: Spacing.three,
+    paddingRight: Spacing.three,
+    borderRadius: Spacing.three,
+    overflow: 'hidden',
+  },
+  cardBar: { width: 5, alignSelf: 'stretch', marginVertical: -Spacing.three },
+  cardText: { flex: 1, gap: Spacing.two },
   error: { color: '#D63B3B' },
   dimmed: { opacity: 0.6 },
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+    padding: Spacing.three,
+    borderRadius: Spacing.three,
+  },
+  bannerBar: { width: 4, alignSelf: 'stretch', borderRadius: 2, backgroundColor: '#E08A00' },
+  flex: { flex: 1 },
 });

@@ -1,5 +1,6 @@
 import { frameToPhotoCrop, SCAN_FRAME, type DeviceScanResult, type Size } from '@fixme/shared';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
+import { Image } from 'expo-image';
 import { router, Stack } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
@@ -11,6 +12,37 @@ import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { scanDevice } from '@/lib/api';
 import { pickImage, prepareImage } from '@/lib/images';
+
+/** Pozadina oko okvira: providna dok kamera radi, puna boja kad je kadar zamrznut posle slikanja. */
+const MASK_LIVE = 'rgba(0,0,0,0.45)';
+// tamnoplava, u tonu glavne plave boje aplikacije (#208AEF)
+const MASK_FROZEN = '#06182C';
+
+/** Tamna površina oko okvira (gore, dole, levo, desno), da se vidi samo deo u okviru. */
+function FrameMask({ color }: { color: string }) {
+  const f = SCAN_FRAME;
+  const pct = (n: number) => `${n * 100}%` as const;
+  return (
+    <>
+      <View pointerEvents="none" style={[styles.mask, { backgroundColor: color, top: 0, left: 0, right: 0, height: pct(f.top) }]} />
+      <View
+        pointerEvents="none"
+        style={[styles.mask, { backgroundColor: color, top: pct(f.top + f.height), left: 0, right: 0, bottom: 0 }]}
+      />
+      <View
+        pointerEvents="none"
+        style={[styles.mask, { backgroundColor: color, top: pct(f.top), height: pct(f.height), left: 0, width: pct(f.left) }]}
+      />
+      <View
+        pointerEvents="none"
+        style={[
+          styles.mask,
+          { backgroundColor: color, top: pct(f.top), height: pct(f.height), left: pct(f.left + f.width), right: 0 },
+        ]}
+      />
+    </>
+  );
+}
 
 /** Prelazak na formu sa popunjenim poljima; ostalo korisnik unosi ručno. */
 function openForm(result: DeviceScanResult) {
@@ -36,6 +68,14 @@ export default function ScanScreen() {
   const viewSize = useRef<Size | null>(null);
   // pre ovoga takePictureAsync ne sme da se zove
   const [ready, setReady] = useState(false);
+  // slikan kadar: ostaje na ekranu dok AI čita, kamera se pauzira
+  const [frozenUri, setFrozenUri] = useState<string | null>(null);
+
+  /** Vraća živu kameru (posle neuspelog čitanja). */
+  function unfreeze() {
+    setFrozenUri(null);
+    camera.current?.resumePreview().catch(() => undefined);
+  }
 
   async function analyze(request: Parameters<typeof scanDevice>[0]) {
     setBusy(true);
@@ -50,6 +90,7 @@ export default function ScanScreen() {
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'Skeniranje nije uspelo.');
     }
+    unfreeze();
     handled.current = false;
     setBusy(false);
   }
@@ -67,7 +108,10 @@ export default function ScanScreen() {
     setBusy(true);
     setMessage(null);
     try {
-      const photo = await camera.current.takePictureAsync({ quality: 0.9 });
+      const photo = await camera.current.takePictureAsync({ quality: 0.8 });
+      // zamrzni kadar: slika ostaje u okviru, a kamera u pozadini staje
+      setFrozenUri(photo.uri);
+      camera.current?.pausePreview().catch(() => undefined);
       const view = viewSize.current;
       const crop = view ? frameToPhotoCrop(view, photo) : undefined;
       const image = await prepareImage(photo.uri, 1400, crop);
@@ -75,6 +119,7 @@ export default function ScanScreen() {
     } catch (e) {
       console.warn('Slikanje nije uspelo', e);
       setMessage('Slikanje nije uspelo. Pokušajte ponovo ili izaberite sliku iz galerije.');
+      unfreeze();
       handled.current = false;
       setBusy(false);
     }
@@ -133,6 +178,11 @@ export default function ScanScreen() {
         // Duplo čitanje sprečava "handled".
         onBarcodeScanned={onBarcode}
       />
+      {frozenUri && (
+        // isti "cover" prikaz kao pregled kamere, pa se u okviru vidi tačno ono što je bilo na ekranu
+        <Image source={{ uri: frozenUri }} style={StyleSheet.absoluteFill} contentFit="cover" />
+      )}
+      <FrameMask color={frozenUri ? MASK_FROZEN : MASK_LIVE} />
       <View style={styles.frame} pointerEvents="none" />
 
       <SafeAreaView edges={['bottom']} style={styles.bottom}>
@@ -184,6 +234,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.85)',
     borderRadius: Spacing.four,
   },
+  mask: { position: 'absolute' },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   panel: {
     margin: Spacing.three,

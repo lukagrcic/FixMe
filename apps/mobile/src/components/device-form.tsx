@@ -1,17 +1,18 @@
 import {
   DEVICE_CATEGORY_LABELS,
-  formatSerbianDate,
-  parseSerbianDate,
-  todayIso,
+  maxWarrantyMonths,
+  monthsText,
   type DeviceCategory,
   type DeviceInput,
   type UserDevice,
+  type WarrantyExtension,
 } from '@fixme/shared';
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Button } from '@/components/button';
+import { DateField } from '@/components/date-field';
 import { pickImage, type PreparedImage } from '@/lib/images';
 import { photoUrl } from '@/lib/storage';
 
@@ -37,6 +38,128 @@ type WarrantyChoice = keyof typeof WARRANTY_LABELS;
 function warrantyChoice(months: number | undefined): WarrantyChoice {
   const key = String(months);
   return key in WARRANTY_LABELS ? (key as WarrantyChoice) : 'NEPOZNATO';
+}
+
+/** Produžena garancija: nema je, uz registraciju (npr. 2+3) ili uz servis u krug (npr. laptopovi). */
+const EXTENSION_LABELS = {
+  NEMA: 'Nema',
+  REGISTRACIJA: 'Uz registraciju na sajtu',
+  SERVIS: 'Uz redovan servis',
+} as const;
+type ExtensionChoice = keyof typeof EXTENSION_LABELS;
+
+const EXTRA_LABELS = { '12': '+1 godina', '24': '+2 godine', '36': '+3 godine' } as const;
+const DEADLINE_LABELS = { '14': '14 dana', '30': '30 dana', '60': '60 dana' } as const;
+const MAX_LABELS = { '36': 'do 3 godine', '48': 'do 4 godine', '60': 'do 5 godina' } as const;
+const SERVICES_DONE_LABELS = { '0': 'Nijedan', '1': '1', '2': '2', '3': '3' } as const;
+const REGISTERED_LABELS = { NE: 'Još nisam', DA: 'Jesam' } as const;
+
+/** Vrednost iz opcija, ili `fallback` ako je u bazi nešto čega nema u ponudi. */
+function pick<T extends string>(labels: Record<T, string>, value: number | undefined, fallback: T): T {
+  const key = String(value);
+  return key in labels ? (key as T) : fallback;
+}
+
+/** Podešavanje produžene garancije. Vrednosti se biraju dodirom, bez kucanja. */
+function ExtensionEditor({
+  baseMonths,
+  value,
+  onChange,
+}: {
+  baseMonths: number;
+  value: WarrantyExtension | undefined;
+  onChange: (value: WarrantyExtension | undefined) => void;
+}) {
+  const theme = useTheme();
+  const kind: ExtensionChoice = value?.kind ?? 'NEMA';
+
+  function setKind(next: ExtensionChoice) {
+    if (next === 'NEMA') onChange(undefined);
+    else if (next === 'REGISTRACIJA') onChange({ kind: next, extraMonths: 36, deadlineDays: 30, done: 0 });
+    else onChange({ kind: next, extraMonths: 12, maxMonths: Math.max(baseMonths + 12, 36), done: 0 });
+  }
+
+  return (
+    <View style={styles.extension}>
+      <OptionGroup
+        title="Može li garancija da se produži?"
+        value={kind}
+        labels={EXTENSION_LABELS}
+        onChange={setKind}
+      />
+      {kind === 'NEMA' && (
+        <ThemedText type="small" themeColor="textSecondary">
+          Npr. „2+3“: dodatne 3 godine ako napravite nalog kod prodavca u roku od mesec dana, ili laptop kome servis
+          pre isteka dodaje godinu garancije.
+        </ThemedText>
+      )}
+
+      {value?.kind === 'REGISTRACIJA' && (
+        <>
+          <OptionGroup
+            title="Koliko dodaje registracija?"
+            value={pick(EXTRA_LABELS, value.extraMonths, '36')}
+            labels={EXTRA_LABELS}
+            onChange={(v) => onChange({ ...value, extraMonths: Number(v) })}
+          />
+          <OptionGroup
+            title="Rok za registraciju od dana kupovine"
+            value={pick(DEADLINE_LABELS, value.deadlineDays, '30')}
+            labels={DEADLINE_LABELS}
+            onChange={(v) => onChange({ ...value, deadlineDays: Number(v) })}
+          />
+          <OptionGroup
+            title="Da li ste se već registrovali?"
+            value={value.done > 0 ? 'DA' : 'NE'}
+            labels={REGISTERED_LABELS}
+            onChange={(v) => onChange({ ...value, done: v === 'DA' ? 1 : 0 })}
+          />
+        </>
+      )}
+
+      {value?.kind === 'SERVIS' && (
+        <>
+          <OptionGroup
+            title="Koliko dodaje jedan servis?"
+            value={pick(EXTRA_LABELS, value.extraMonths, '12')}
+            labels={EXTRA_LABELS}
+            onChange={(v) => onChange({ ...value, extraMonths: Number(v) })}
+          />
+          <OptionGroup
+            title="Najduža ukupna garancija"
+            value={pick(MAX_LABELS, value.maxMonths, '60')}
+            labels={MAX_LABELS}
+            onChange={(v) => onChange({ ...value, maxMonths: Number(v) })}
+          />
+          <OptionGroup
+            title="Koliko servisa ste već odradili?"
+            value={pick(SERVICES_DONE_LABELS, value.done, '0')}
+            labels={SERVICES_DONE_LABELS}
+            onChange={(v) => onChange({ ...value, done: Number(v) })}
+          />
+        </>
+      )}
+
+      {value && (
+        <>
+          <Field
+            label="Gde se registruje / servisira (nije obavezno)"
+            placeholder="npr. sajt prodavca, ovlašćeni servis"
+            value={value.where ?? ''}
+            onChangeText={(where) => onChange({ ...value, where })}
+          />
+          <ThemedView type="backgroundElement" style={styles.summary}>
+            <ThemedText type="small" style={{ color: theme.text }}>
+              Najviše {monthsText(maxWarrantyMonths(baseMonths, value))} garancije ukupno.{' '}
+              {value.kind === 'REGISTRACIJA'
+                ? 'Podsetićemo vas pre isteka roka za registraciju.'
+                : 'Podsetićemo vas na servis pre svakog isteka garancije.'}
+            </ThemedText>
+          </ThemedView>
+        </>
+      )}
+    </View>
+  );
 }
 
 function Field({ label, hint, ...input }: TextInputProps & { label: string; hint?: string }) {
@@ -134,21 +257,18 @@ export function DeviceForm({ initial, submitLabel, onSubmit }: DeviceFormProps) 
   const [model, setModel] = useState(initial?.model ?? '');
   const [nickname, setNickname] = useState(initial?.nickname ?? '');
   const [serialNumber, setSerialNumber] = useState(initial?.serialNumber ?? '');
-  const [purchaseDate, setPurchaseDate] = useState(initial?.purchaseDate ? formatSerbianDate(initial.purchaseDate) : '');
+  const [purchaseDate, setPurchaseDate] = useState<string | undefined>(initial?.purchaseDate);
   const [warranty, setWarranty] = useState<WarrantyChoice>(warrantyChoice(initial?.warrantyMonths));
+  const [extension, setExtension] = useState<WarrantyExtension | undefined>(initial?.warrantyExtension);
   const [receipt, setReceipt] = useState<ReceiptChange>({ kind: 'keep' });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function submit() {
     setError(null);
-    const isoDate = purchaseDate.trim() ? parseSerbianDate(purchaseDate) : undefined;
-    if (isoDate === null) {
-      setError('Datum kupovine upišite kao dan.mesec.godina, npr. 15.03.2024.');
-      return;
-    }
-    if (isoDate && isoDate > todayIso()) {
-      setError('Datum kupovine ne može biti u budućnosti.');
+    const hasWarranty = warranty !== 'NEPOZNATO';
+    if (hasWarranty && extension && !purchaseDate) {
+      setError('Za produženu garanciju treba datum kupovine (od njega računamo rokove).');
       return;
     }
     setBusy(true);
@@ -158,8 +278,10 @@ export function DeviceForm({ initial, submitLabel, onSubmit }: DeviceFormProps) 
       model,
       nickname,
       serialNumber,
-      purchaseDate: isoDate,
-      warrantyMonths: warranty === 'NEPOZNATO' ? undefined : Number(warranty),
+      purchaseDate,
+      warrantyMonths: hasWarranty ? Number(warranty) : undefined,
+      // bez osnovne garancije nema ni produženja
+      warrantyExtension: hasWarranty ? extension : undefined,
     }, receipt);
     setBusy(false);
     setError(message);
@@ -205,15 +327,21 @@ export function DeviceForm({ initial, submitLabel, onSubmit }: DeviceFormProps) 
         onChangeText={setSerialNumber}
         autoCapitalize="characters"
       />
-      <Field
+      <DateField
         label="Datum kupovine"
-        placeholder="dd.mm.gggg."
         hint="Piše na računu. Treba nam za podsetnik pred istek garancije."
         value={purchaseDate}
-        onChangeText={setPurchaseDate}
-        keyboardType="numbers-and-punctuation"
+        onChange={setPurchaseDate}
       />
-      <OptionGroup title="Koliko traje garancija?" value={warranty} labels={WARRANTY_LABELS} onChange={setWarranty} />
+      <OptionGroup
+        title="Koliko traje osnovna garancija?"
+        value={warranty}
+        labels={WARRANTY_LABELS}
+        onChange={setWarranty}
+      />
+      {warranty !== 'NEPOZNATO' && (
+        <ExtensionEditor baseMonths={Number(warranty)} value={extension} onChange={setExtension} />
+      )}
       <ReceiptPicker existingPath={initial?.receiptPhotoPath} change={receipt} onChange={setReceipt} />
 
       {error && (
@@ -254,4 +382,6 @@ const styles = StyleSheet.create({
   buttonText: { color: '#ffffff' },
   error: { color: '#D63B3B' },
   dimmed: { opacity: 0.5 },
+  extension: { gap: Spacing.three },
+  summary: { padding: Spacing.three, borderRadius: Spacing.three },
 });

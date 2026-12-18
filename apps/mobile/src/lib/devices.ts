@@ -1,4 +1,11 @@
-import { DeviceCategorySchema, DeviceInputSchema, type DeviceInput, type UserDevice } from '@fixme/shared';
+import {
+  DeviceCategorySchema,
+  DeviceInputSchema,
+  WarrantyExtensionSchema,
+  type DeviceInput,
+  type UserDevice,
+  type WarrantyExtension,
+} from '@fixme/shared';
 
 import { removePhotos } from './storage';
 import { supabase } from './supabase';
@@ -8,7 +15,7 @@ import { supabase } from './supabase';
  * RLS politike u bazi dozvoljavaju korisniku da vidi i menja samo svoje uređaje.
  */
 const COLUMNS =
-  'id, category, brand, model, serial_number, nickname, purchase_date, warranty_months, label_photo_path, receipt_photo_path, created_at';
+  'id, category, brand, model, serial_number, nickname, purchase_date, warranty_months, warranty_extension, label_photo_path, receipt_photo_path, created_at';
 
 interface DeviceRow {
   id: string;
@@ -19,6 +26,7 @@ interface DeviceRow {
   nickname: string | null;
   purchase_date: string | null;
   warranty_months: number | null;
+  warranty_extension: unknown;
   label_photo_path: string | null;
   receipt_photo_path: string | null;
   created_at: string;
@@ -34,6 +42,8 @@ function fromRow(row: DeviceRow): UserDevice {
     nickname: row.nickname ?? undefined,
     purchaseDate: row.purchase_date ?? undefined,
     warrantyMonths: row.warranty_months ?? undefined,
+    // neispravan zapis u bazi ne sme da obori listu: tada kao da produženja nema
+    warrantyExtension: WarrantyExtensionSchema.optional().catch(undefined).parse(row.warranty_extension ?? undefined),
     labelPhotoPath: row.label_photo_path ?? undefined,
     receiptPhotoPath: row.receipt_photo_path ?? undefined,
     createdAt: row.created_at,
@@ -51,6 +61,7 @@ function toRow(input: DeviceInput) {
     nickname: data.nickname ?? null,
     purchase_date: data.purchaseDate ?? null,
     warranty_months: data.warrantyMonths ?? null,
+    warranty_extension: data.warrantyExtension ?? null,
     updated_at: new Date().toISOString(),
   };
 }
@@ -83,6 +94,15 @@ export async function updateDevice(id: string, input: DeviceInput): Promise<User
   const { data, error } = await supabase.from('devices').update(toRow(input)).eq('id', id).select(COLUMNS).single();
   if (error) fail('Čuvanje izmena');
   return fromRow(data as DeviceRow);
+}
+
+/** Registracija ili servis za produženu garanciju je odrađen: povećava brojač. */
+export async function markWarrantyStepDone(device: UserDevice): Promise<WarrantyExtension> {
+  if (!device.warrantyExtension) throw new DeviceError('Uređaj nema produženu garanciju.');
+  const next = { ...device.warrantyExtension, done: device.warrantyExtension.done + 1 };
+  const { error } = await supabase.from('devices').update({ warranty_extension: next }).eq('id', device.id);
+  if (error) fail('Čuvanje');
+  return next;
 }
 
 /** Upisuje (ili briše, za null) putanju slike računa. */

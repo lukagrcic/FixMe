@@ -1,4 +1,13 @@
-import { DEVICE_CATEGORY_LABELS, deviceTitle, formatSerbianDate, type UserDevice } from '@fixme/shared';
+import {
+  DEVICE_CATEGORY_LABELS,
+  deviceTitle,
+  formatSerbianDate,
+  maxWarrantyMonths,
+  monthsText,
+  nextWarrantyStep,
+  todayIso,
+  type UserDevice,
+} from '@fixme/shared';
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -8,9 +17,9 @@ import { Button } from '@/components/button';
 import { MaintenanceRow, MaintenanceSheet } from '@/components/maintenance-ui';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WarrantyBadge } from '@/components/warranty-badge';
+import { WarrantyBadge, warrantyStepText } from '@/components/warranty-badge';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { deleteDevice, getDevice } from '@/lib/devices';
+import { deleteDevice, getDevice, markWarrantyStepDone } from '@/lib/devices';
 import { createTasksForDevice, listMaintenance, type MaintenanceItem } from '@/lib/maintenance';
 import { photoUrl } from '@/lib/storage';
 
@@ -23,6 +32,17 @@ function Row({ label, value }: { label: string; value?: string }) {
       <ThemedText>{value ?? '—'}</ThemedText>
     </View>
   );
+}
+
+/** Opis produžene garancije za karticu uređaja. */
+function extensionText(device: UserDevice): string | undefined {
+  const ext = device.warrantyExtension;
+  if (!ext || device.warrantyMonths === undefined) return undefined;
+  const max = monthsText(maxWarrantyMonths(device.warrantyMonths, ext));
+  if (ext.kind === 'REGISTRACIJA') {
+    return `${ext.done > 0 ? 'Registrovano' : 'Uz registraciju'}: +${monthsText(ext.extraMonths)} (ukupno ${max})`;
+  }
+  return `Uz servis: +${monthsText(ext.extraMonths)} po servisu, najviše ${max} (odrađeno servisa: ${ext.done})`;
 }
 
 /** Pitanje pre brisanja. Na webu Alert sa dugmićima ne radi, pa se koristi confirm. */
@@ -47,6 +67,7 @@ export default function DeviceDetailScreen() {
   const [deleting, setDeleting] = useState(false);
   const [loadingTasks, setLoadingTasks] = useState(false);
   const [tasksInfo, setTasksInfo] = useState<string | null>(null);
+  const [savingStep, setSavingStep] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -78,6 +99,19 @@ export default function DeviceDetailScreen() {
       setTasksInfo(e instanceof Error ? e.message : 'Učitavanje preporuka nije uspelo.');
     } finally {
       setLoadingTasks(false);
+    }
+  }
+
+  async function warrantyStepDone() {
+    if (!device) return;
+    setSavingStep(true);
+    try {
+      const warrantyExtension = await markWarrantyStepDone(device);
+      setDevice({ ...device, warrantyExtension });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Čuvanje nije uspelo.');
+    } finally {
+      setSavingStep(false);
     }
   }
 
@@ -115,12 +149,34 @@ export default function DeviceDetailScreen() {
     );
   }
 
+  const step = nextWarrantyStep(device, todayIso());
+
   return (
     <ThemedView style={styles.container}>
       <Stack.Screen options={{ title: deviceTitle(device) }} />
       <ScrollView contentContainerStyle={styles.content}>
         <ThemedText type="subtitle">{deviceTitle(device)}</ThemedText>
         <WarrantyBadge device={device} />
+
+        {step && (
+          <ThemedView type="backgroundElement" style={[styles.card, styles.stepCard, step.missed && styles.stepMissed]}>
+            <ThemedText type="smallBold">Produžena garancija</ThemedText>
+            <ThemedText type="small">{warrantyStepText(device)}</ThemedText>
+            {device.warrantyExtension?.where && (
+              <ThemedText type="small" themeColor="textSecondary">
+                Gde: {device.warrantyExtension.where}
+              </ThemedText>
+            )}
+            {!step.missed && (
+              <Button
+                title={step.kind === 'REGISTRACIJA' ? '✓ Registrovao sam uređaj' : '✓ Servis je odrađen'}
+                variant="success"
+                onPress={warrantyStepDone}
+                busy={savingStep}
+              />
+            )}
+          </ThemedView>
+        )}
 
         <Button
           title="Prijavi kvar"
@@ -135,8 +191,9 @@ export default function DeviceDetailScreen() {
           <Row label="Datum kupovine" value={device.purchaseDate && formatSerbianDate(device.purchaseDate)} />
           <Row
             label="Garancija"
-            value={device.warrantyMonths === undefined ? undefined : `${device.warrantyMonths} meseci`}
+            value={device.warrantyMonths === undefined ? undefined : monthsText(device.warrantyMonths)}
           />
+          {device.warrantyExtension && <Row label="Produžena garancija" value={extensionText(device)} />}
         </ThemedView>
 
         <View style={styles.section}>
@@ -217,5 +274,7 @@ const styles = StyleSheet.create({
   section: { gap: Spacing.two },
   receipt: { width: '100%', height: 320, borderRadius: Spacing.three, backgroundColor: '#00000010' },
   actions: { gap: Spacing.two },
+  stepCard: { gap: Spacing.two, borderLeftWidth: 4, borderLeftColor: '#E08A00' },
+  stepMissed: { borderLeftColor: '#8A8F98' },
   error: { color: '#D63B3B' },
 });

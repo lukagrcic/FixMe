@@ -23,7 +23,10 @@ export type RepairSummary = z.infer<typeof RepairSummarySchema>;
 /** Sačuvana popravka (red u tabeli repairs). */
 export interface RepairRecord extends RepairSummary {
   id: string;
-  deviceId: string;
+  /** Uređaj uz koji je popravka sačuvana; prazno za popravke bez uređaja (npr. sijalica iz kataloga). */
+  deviceId?: string;
   maintenanceTaskId?: string;
+  /** Popravka urađena po uputstvu iz kataloga. */
+  catalogId?: string;
   createdAt: string;
 }

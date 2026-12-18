@@ -55,6 +55,21 @@ export function dueStatus(nextDue: string, today: string): DueStatus {
   return { kind: 'KASNIJE', days };
 }
 
+/**
+ * Kratak natpis za rok, za oznaku pored datuma: "Kasni 3 d.", "Danas", "Sutra", "Za 4 dana",
+ * "> 1 ned.", "> 2 ned.", "> 1 mes.", "> 3 mes.". `days` je broj dana do roka (negativno = kasni).
+ */
+export function dueLabel(nextDue: string, today: string): { label: string; days: number } {
+  const days = daysBetween(today, nextDue);
+  if (days < 0) return { label: `Kasni ${-days} d.`, days };
+  if (days === 0) return { label: 'Danas', days };
+  if (days === 1) return { label: 'Sutra', days };
+  if (days < 7) return { label: `Za ${days} dana`, days };
+  if (days < 14) return { label: '> 1 ned.', days };
+  if (days < 30) return { label: '> 2 ned.', days };
+  return { label: `> ${Math.floor(days / 30)} mes.`, days };
+}
+
 /** Lista održavanja: najbliži rok prvi. */
 export function sortByDue<T extends Pick<MaintenanceTask, 'nextDue' | 'title'>>(tasks: T[]): T[] {
   return [...tasks].sort((a, b) => a.nextDue.localeCompare(b.nextDue) || a.title.localeCompare(b.title));

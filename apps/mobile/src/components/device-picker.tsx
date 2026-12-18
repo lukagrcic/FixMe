@@ -14,10 +14,12 @@ interface DevicePickerProps {
   visible: boolean;
   onPick: (device: UserDevice) => void;
   onClose: () => void;
+  /** Ako je zadato, nudi se i "Sačuvaj bez uređaja" (popravka se ipak pamti u "Sve moje popravke"). */
+  onNoDevice?: () => void;
 }
 
 /** "Za koji uređaj je ova popravka?" kad je problem rešen u čet-u koji nije pokrenut sa kartice uređaja. */
-export function DevicePicker({ visible, onPick, onClose }: DevicePickerProps) {
+export function DevicePicker({ visible, onPick, onClose, onNoDevice }: DevicePickerProps) {
   const [devices, setDevices] = useState<UserDevice[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,10 +41,13 @@ export function DevicePicker({ visible, onPick, onClose }: DevicePickerProps) {
         {devices?.length === 0 && (
           <View style={styles.list}>
             <ThemedText themeColor="textSecondary">
-              Još nemate dodate uređaje. Dodajte uređaj, pa ćete ovde moći da sačuvate popravku.
+              {onNoDevice
+                ? 'Još nemate dodate uređaje. Popravku možete sačuvati i bez uređaja.'
+                : 'Još nemate dodate uređaje. Dodajte uređaj, pa ćete ovde moći da sačuvate popravku.'}
             </ThemedText>
             <Button
               title="Dodaj uređaj"
+              variant={onNoDevice ? 'secondary' : 'primary'}
               onPress={() => {
                 onClose();
                 router.push('/uredjaji/dodaj');
@@ -62,6 +67,7 @@ export function DevicePicker({ visible, onPick, onClose }: DevicePickerProps) {
             </Pressable>
           ))}
         </ScrollView>
+        {onNoDevice && <Button title="Sačuvaj bez uređaja" onPress={onNoDevice} />}
         <Button title="Odustani" variant="secondary" onPress={onClose} />
       </ThemedView>
     </Modal>

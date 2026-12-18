@@ -7,6 +7,7 @@ import { Button } from '@/components/button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { chatPath, useStackBase } from '@/lib/nav';
 import { deleteRepair, getRepair } from '@/lib/repairs';
 
 function confirmDelete(): Promise<boolean> {
@@ -23,6 +24,7 @@ function confirmDelete(): Promise<boolean> {
 /** Sažetak popravke: šta je bio problem, šta je pomoglo i koraci. Otvara se i iz "Kako se ovo radi?". */
 export default function RepairScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const stackBase = useStackBase();
   const [repair, setRepair] = useState<RepairRecord | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
@@ -99,16 +101,23 @@ export default function RepairScreen() {
         <Button
           title="Opet ne radi? Pitaj FixMe"
           variant="secondary"
-          onPress={() =>
-            router.push({
-              pathname: '/uredjaji/chat',
-              params: {
-                deviceId: repair.deviceId,
-                ...(repair.maintenanceTaskId ? { taskId: repair.maintenanceTaskId } : {}),
-                q: `Ponovo imam problem: ${repair.problem} Prošli put je pomoglo: ${repair.solution}`,
-              },
-            })
-          }
+          onPress={() => {
+            // bez automatske poruke: korisnik sam opisuje šta se sada dešava, a AI dobija prethodnu popravku
+            if (repair.deviceId) {
+              router.push({
+                pathname: chatPath(stackBase),
+                params: {
+                  deviceId: repair.deviceId,
+                  ...(repair.maintenanceTaskId ? { taskId: repair.maintenanceTaskId } : {}),
+                  repairId: repair.id,
+                },
+              });
+            } else if (repair.catalogId) {
+              router.push({ pathname: '/katalog/chat', params: { id: repair.catalogId } });
+            } else {
+              router.navigate('/');
+            }
+          }}
         />
         <Button title="Obriši sažetak" variant="danger" onPress={remove} />
       </ScrollView>

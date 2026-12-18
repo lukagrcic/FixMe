@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 
 import { ManualIllustration, ScanIllustration } from '@/components/illustrations';
 import { ThemedText } from '@/components/themed-text';
@@ -23,36 +23,40 @@ function Choice({ title, text, art, onPress }: { title: string; text: string; ar
   );
 }
 
-/** Prvi korak dodavanja: skeniranje nalepnice/QR koda ili ručni unos. */
+/** Prvi korak dodavanja: skeniranje nalepnice/QR koda ili ručni unos. Na malim ekranima se skroluje. */
 export default function AddDeviceScreen() {
+  const { height } = useWindowDimensions();
+  // manje ilustracije na niskim ekranima, da obe opcije stanu bez skrolovanja kad god može
+  const artSize = height < 720 ? 72 : 120;
   return (
     <ThemedView style={styles.container}>
       <Stack.Screen options={{ title: 'Dodaj uređaj' }} />
-      <View style={styles.content}>
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <ThemedText type="subtitle" style={styles.heading}>
           Kako želite da dodate uređaj?
         </ThemedText>
         <Choice
           title="Skeniraj uređaj"
           text="Slikajte nalepnicu sa podacima ili QR kod. Marku, model i serijski broj popunjavamo sami."
-          art={<ScanIllustration />}
+          art={<ScanIllustration size={artSize} />}
           onPress={() => router.push('/uredjaji/skeniraj')}
         />
         <Choice
           title="Unesi ručno"
           text="Upišite marku i model sami, ako nalepnica nije dostupna."
-          art={<ManualIllustration />}
+          art={<ManualIllustration size={artSize} />}
           onPress={() => router.push('/uredjaji/forma')}
         />
-      </View>
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  // flexGrow (a ne flex: 1) da ScrollView zna pravu visinu sadržaja i da skrolovanje radi
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     padding: Spacing.four,
     gap: Spacing.four,

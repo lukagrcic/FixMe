@@ -1,11 +1,23 @@
 import { Global, Logger, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import type { LanguageModel } from 'ai';
+import { defaultSettingsMiddleware, wrapLanguageModel, type LanguageModel } from 'ai';
 import { AI_CONFIG, LANGUAGE_MODEL, type AiConfig } from './ai.tokens.js';
 import { createMockModel } from './mock-model.js';
 
 const DEFAULT_MODEL = 'gemini-3.5-flash';
+
+/**
+ * Koliko model "razmišlja" pre odgovora. Gemini 3.x po defaultu razmišlja dugo (i po nekoliko sekundi),
+ * a nama su odgovori kratki i strukturisani, pa je "minimal" mnogo brže. Menja se sa GEMINI_THINKING.
+ */
+const THINKING_LEVELS = ['minimal', 'low', 'medium', 'high'] as const;
+type ThinkingLevel = (typeof THINKING_LEVELS)[number];
+const DEFAULT_THINKING: ThinkingLevel = 'minimal';
+
+function thinkingLevel(value: string | undefined): ThinkingLevel {
+  return THINKING_LEVELS.find((level) => level === value) ?? DEFAULT_THINKING;
+}
 
 @Global()
 @Module({
@@ -30,7 +42,14 @@ const DEFAULT_MODEL = 'gemini-3.5-flash';
         const google = createGoogleGenerativeAI({
           apiKey: config.get<string>('GOOGLE_GENERATIVE_AI_API_KEY'),
         });
-        return google(ai.modelId);
+        const level = thinkingLevel(config.get<string>('GEMINI_THINKING'));
+        new Logger('AiModule').log(`Model: ${ai.modelId}, razmišljanje: ${level}`);
+        return wrapLanguageModel({
+          model: google(ai.modelId),
+          middleware: defaultSettingsMiddleware({
+            settings: { providerOptions: { google: { thinkingConfig: { thinkingLevel: level } } } },
+          }),
+        });
       },
     },
   ],

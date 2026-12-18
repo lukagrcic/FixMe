@@ -19,6 +19,9 @@ export default function AppTabs() {
           <TabTrigger name="uredjaji" href="/uredjaji" asChild>
             <TabButton>Moji uređaji</TabButton>
           </TabTrigger>
+          <TabTrigger name="odrzavanje" href="/odrzavanje" asChild>
+            <TabButton>Održavanje</TabButton>
+          </TabTrigger>
           <TabTrigger name="katalog" href="/katalog" asChild>
             <TabButton>Katalog</TabButton>
           </TabTrigger>
